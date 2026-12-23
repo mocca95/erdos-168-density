@@ -6,7 +6,19 @@
 
 How many integers can one keep in $[1,N]$ while avoiding every triple $n,2n,3n$? Write $\rho$ for the limiting maximum proportion. [Li, Li and Yang](https://arxiv.org/abs/2612.11149v1) gave an explicit formula for this limit. The second part of [Erdős problem 168](https://erdosproblemaday.com/problem/168) asks if $\rho$ is irrational. **That question remains open.**
 
-## Results
+## Follow-up results
+
+[First inversions (PDF)](output/pdf/swaps.pdf) · [Source](followup/swaps.tex) · [Single-index certificate](followup/record.py) · [Witness tables](followup/shift.py)
+
+Write $B_t=2^{2^t}$. The follow-up proves that **if $\rho$ is rational, its denominator exceeds $B_{79392}$**. It also proves $|A(\rho)|>1/B_{79405}$ for every nonzero integer polynomial of degree at most $3302$ and height at most $B_{79379}$. The proof makes the sign of the error effective at the single convergent of index 46458, counting from zero. The first paper's separation estimate remains stronger for its smaller height range.
+
+Theorem 1 of the follow-up gives an irrationality criterion using individual indices, with no bound on gaps. One example would be infinitely many indices $i$ with $a_{i+1}=5$ and $3\mid(p_{i-1}+q_{i-1})$. The conditional transcendence criterion needs an additional hypothesis stated in the paper. Neither recurrence is established. The [scan](followup/scan.txt) only reports a finite prefix.
+
+[Companion note (PDF)](output/pdf/companion.pdf) · [Source](followup/infinite.md) · [Alternative finite proof of the boundary property](followup/boundary.md)
+
+The companion proves rational linear independence for infinite subfamilies of row values and of column values of the density series, separately. It also proves strong natural boundaries for the corresponding sections. A binary array built from disjoint two-by-two blocks has these same properties and a rational value at $(1/2,1/3)$. This identifies a limitation of that route to irrationality.
+
+## Original results
 
 Let $B_t=2^{2^t}$. Theorem 1 proves that every nonzero integer polynomial $P$ of degree at most 3302 with coefficients of absolute value at most $B_{79000}$ satisfies
 
@@ -27,10 +39,12 @@ The scripts require only Python 3 and its standard library. Run without optimiza
 | `python3 -B crosscheck.py` | Independent logarithm series, final continued fraction interval, and summation by parts using row lengths |
 | `make check` | Compares the first two outputs to [checks.txt](checks.txt) |
 | `make independent` | Compares the third output to [crosscheck.txt](crosscheck.txt) |
+| `make followup` | Reproduces the 30 table checks, the single-index certificate, the finite scan and the alternative boundary check |
+| `make followup-pdf` | Rebuilds the follow-up and companion PDFs using Python 3 and pdfLaTeX |
 | `make pdf` | Rebuilds the paper with pdfLaTeX and the packages in its preamble |
 
-The independent script uses decimal formatting only to display the two endpoints. Its inequalities use rational arithmetic. The experiments illustrate the lemmas. Only the finite data from the certificate enter the proof. Neither implementation needs to store $B_{79000}$ or enumerate polynomials.
+The independent script uses decimal formatting only to display the two endpoints. Its inequalities use rational arithmetic. The experiments illustrate the lemmas. For the first paper only the finite data from the certificate enter the proof. The follow-up uses the new witness tables and the single-index certificate. The companion proof is independent of the programs. Neither implementation needs to store $B_{79000}$ or enumerate polynomials.
 
 The proof depends on [Li, Li and Yang, Theorems 1.1 and 1.2](https://arxiv.org/pdf/2612.11149#page=3). The algebraic irrational case of Theorem 2 also uses [Schlickewei's theorem as stated by Bilu, Theorem 2.3](https://arxiv.org/pdf/0907.2098#page=4).
 
-Tony Montero Canete directed this work. OpenAI Codex (GPT-6) developed the arguments, drafted the paper and code, and ran the checks. Two additional GPT-6 agents reviewed the arguments adversarially. The result awaits external assessment. No human or formal verification is claimed.
+Tony Montero Canete directed this work. OpenAI Codex (GPT-6) developed the arguments, drafted the paper and code, and ran the checks. Additional GPT-6 agents reviewed the arguments adversarially. The result awaits external assessment. No human or formal verification is claimed.

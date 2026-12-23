@@ -1,0 +1,30 @@
+P 1 position (0, 1) counts (0, 1, 0) delta 1
+P 1 position (2, 1) counts (0, 1, 0) delta 1
+P 2 position (0, 1) counts (0, 1, 1) delta 0
+P 2 position (1, 1) counts (0, 1, 1) delta 0
+P 2 position (2, 1) counts (0, 0, 0) delta 0
+P 2 position (0, 2) counts (0, 1, 1) delta -1
+D 0 M (1, -1, 0) offsets (0, -2) counts (0, 0, 1)
+D 0 M (1, 0, 0) offsets (0, -2) counts (0, 0, 1)
+D 0 M (2, 0, 0) offsets (0, -2) counts (0, 0, 2)
+D 1 M (1, -1, 0) offsets (0, -2) counts (0, 0, 1)
+D 1 M (1, 0, 0) offsets (0, -2) counts (0, 0, 1)
+D 1 M (1, 0, 1) offsets (0, -2) counts (0, 0, 1)
+B (0, 0, 0) J+K 0 D 1 M (1, -1, 0) offsets (0, 0) counts (0, 0, 1)
+B (0, 0, 0) J+K 1 D 1 M (1, 0, 0) offsets (0, 1) counts (0, 0, 1)
+B (0, 0, 1) J+K 0 D 1 M (1, -1, -1) offsets (0, 0) counts (0, 0, 1)
+B (0, 0, 1) J+K 1 D 1 M (1, 0, -1) offsets (2, 1) counts (0, 0, 1)
+B (0, 1, 0) J+K 0 D 1 M (0, -1, 0) offsets (0, 1) counts (0, 0, 1)
+B (0, 1, 0) J+K 1 D 1 M (0, 0, 0) offsets (0, -4) counts (0, 0, 1)
+B (1, -1, 1) J+K 0 D 1 M (2, -2, -1) offsets (1, 0) counts (0, 0, 1)
+B (1, -1, 1) J+K 1 D 1 M (2, -1, -1) offsets (0, 0) counts (0, 0, 2)
+B (1, 0, 0) J+K 0 D 1 M (1, -2, 0) offsets (0, -1) counts (0, 0, 1)
+B (1, 0, 0) J+K 1 D 1 M (1, -1, 0) offsets (0, 0) counts (0, 0, 1)
+B (0, 1, 1) J+K 0 D 1 M (0, -1, -1) offsets (0, 1) counts (0, 0, 1)
+B (0, 1, 1) J+K 1 D 1 M (0, 0, -1) offsets (6, 1) counts (0, 0, 1)
+B (0, 2, 0) J+K 0 D 1 M (-1, -1, 0) offsets (0, -4) counts (0, 0, 1)
+B (0, 2, 0) J+K 1 D 1 M (-1, 0, 0) offsets (7, -4) counts (0, 0, 1)
+B (1, 0, 1) J+K 0 D 1 M (1, -2, -1) offsets (0, 0) counts (0, 0, 1)
+B (1, 0, 1) J+K 1 D 1 M (1, -1, -1) offsets (0, 0) counts (0, 0, 1)
+B (1, 1, 0) J+K 0 D 1 M (0, -2, 0) offsets (0, -1) counts (0, 0, 1)
+B (1, 1, 0) J+K 1 D 1 M (0, -1, 0) offsets (0, 1) counts (0, 0, 1)

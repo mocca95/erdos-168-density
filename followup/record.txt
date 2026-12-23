@@ -1,0 +1,5 @@
+index 46458, k and following digit 19813 2
+bits(p,q,s) 79379 79378 79393
+lower return 123276 143069 and floors at offsets -7 through 7 certified
+H_m counts [47690, 47689, 47690] M=2, witness (a,d)=(0,0)
+exponent checks passed for denominator, height and separation

@@ -1,0 +1,327 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{15374C}
+\definecolor{accent}{HTML}{006964}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={First inversions and the density in Erdos problem 168},pdfauthor={Tony Montero Canete}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Erd\H os problem 168 \quad $\cdot$ \quad First inversions}
+\fancyhead[R]{\small\color{ink}Tony Montero Canete}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent} ERD\H OS PROBLEM 168 \quad / \quad FOLLOW-UP \hfill 23 December 2026}
+\par\bigskip
+\noindent{\LARGE\bfseries\color{ink} First inversions and the density of sets\\[3pt] avoiding $\{n,2n,3n\}$\par}
+\medskip
+\noindent Tony Montero Canete
+\par\bigskip
+\noindent\textbf{Abstract.}
+We determine the sign of the error of a family of rational approximations to the density in Erd\H os problem 168. The sign follows from the first pairs of lattice points to exchange order. In one congruence class a positive contribution may lie far along the boundary. We locate one by a second continued fraction and a finite calculation in the Eisenstein integers. Infinitely many individual convergents of certain types would imply irrationality, with no restriction on the gaps between them. We do not prove this infinitude. A single certified index gives the unconditional lower bound $2^{2^{79392}}$ for the denominator of any rational value of the density.
+
+\section{Statement}
+Let $\rho$ be the limiting maximum proportion of integers in $[1,N]$ one can keep without containing any triple $\{n,2n,3n\}$. The irrationality question in \cite{problem} remains open. Put $\alpha=\log_2 3=[a_0;a_1,\ldots]$. Use three successive numerator-denominator pairs
+\[
+ U=(u,v),\quad V=(p,q),\quad W=(r,s)=kV+U,\qquad k=a_{i+1},
+\]
+with $V$ at index $i$. Set $F=(P,Q)=V+W$, $\lambda=P/Q$ and write $z_L$ for the sum of the coordinates of $L$ modulo three, $T=z_F$. We always assume $z_V\ne0$. Let $R_i$ denote the approximation from \cite{prev}, recalled below.
+
+\begin{thm}\label{main}
+For every sufficiently large such $i$ the following assertions hold.
+\begin{enumerate}
+\item If $T=0$, then $\rho-R_i$ is positive for $P\equiv1\pmod3$ and negative for $P\equiv2\pmod3$.
+\item If $T=2$ and at least one of
+\[
+ z_V=1,\qquad z_U=1,\qquad (z_U=2\ \text{and}\ a_i\ge2)
+\]
+holds, then $\rho-R_i>0$.
+\end{enumerate}
+If infinitely many indices covered by these assertions have $k\ge5$, then $\rho$ is irrational.
+\end{thm}
+
+For example, the single pattern $z_U=0$, $z_V\ne0$, $k=5$ suffices if recurrent. In \cite{prev} we used triples of indices with bounded denominator ratios to exclude exact equality of the approximations with a rational $\rho$. Here we exclude equality at each indicated index separately. If infinitely many also have $k\ge6$, or $k=5$ with bounded $a_i$, the algebraic-irrational case of \cite[Section 4]{prev} gives transcendence.
+
+\section{Changing the order}
+On $\Z_{\ge0}^2$ use the order of increasing $a+\alpha b$ for $(a,b)$. This is the order of $2^a3^b$, with no ties. For any finite initial segment let $N_c$ count the points of colour $a+2b\equiv c\pmod3$, let $\ell_j$ denote the number of points in row $b=j$, and put $d_j=\ell_j-\ell_{j+1}$. With only colour subscripts reduced modulo three and $e_c$ a coordinate vector, set
+\[
+ \gamma=\begin{cases}
+ e_{\ell_0-1}&d_0=2,\\
+ e_{\ell_0}&(d_0,d_1,d_2)=(1,2,2),\\
+ 0&\text{otherwise},
+ \end{cases}
+ \qquad g=\min_{c=0,1,2}(N_c-\gamma_c).
+\]
+Write $h(a,b)$ for the increment of $g$ on inserting $(a,b)$. By Theorems 1.1 and 1.2 of \cite{lly}, $g$ is the minimum number of points meeting every corner $\{(x,y),(x+1,y),(x,y+1)\}$ in this initial segment and
+\begin{equation}\label{series}
+             \rho=1-\frac13\sum_{a,b\ge0}h(a,b)2^{-a}3^{-b}.
+\end{equation}
+Thus $h\in\{0,1\}$, since adding the new point to an old cover suffices.
+
+Fix a convergent $p/q=p_i/q_i$ with $q\ge4$, $1<p/q<5/3$ and $3\nmid(p+q)$. Write $r/s=p_{i+1}/q_{i+1}$ and $k=a_{i+1}$. Put $\sigma=\operatorname{sgn}(\alpha-p/q)$. Replace the order by lexicographic order on
+\[
+                         (qa+pb,\ \sigma b).
+\]
+The second coordinate resolves every tie in the same direction as $\alpha$. Define $h'$ by the same colour and correction rules in this order. We use no optimality claim in the new order. Each corrected count changes by an integer between $-1$ and $2$, so the minimum does too. Put
+\[
+ R_i=1-\frac13\sum_{a,b\ge0}h'(a,b)2^{-a}3^{-b},
+ \qquad D_i=C(8^p-1)(27^q-1),\quad C=2^5 3^5.
+\]
+By \cite[Lemmas 3 and 4]{prev},
+\begin{equation}\label{old}
+ D_i R_i\in\Z,\qquad D_i|\rho-R_i|<2^{17+5p-r}.
+\end{equation}
+The first statement uses periods $3p,3q$ in the two coordinates once $a\ge5$, respectively $b\ge4$. For $k\ge5$ the exponent on the right is at most $17-u$. If $\rho$ is rational with denominator $B$, then $BD_i(\rho-R_i)$ is integral, hence zero for every sufficiently late such index. This proves the last assertion of Theorem~\ref{main} once the signs have been established.
+
+\subsection*{The first inverted pairs}
+A reversal in the two orders has difference $(l,-m)$ up to sign, where $l,m>0$ and $l/m$ lies strictly between $p/q$ and $\alpha$. Thus $(l,m)$ is a positive integral combination of $V,W$ by unimodularity. The mediant $\lambda$ lies strictly between $p/q$ and $\alpha$, since $\alpha=(p+\xi r)/(q+\xi s)$ for a complete quotient $\xi>1$. Besides $(P,Q)$ every possible vector has $l\ge P+p$, $m\ge Q+q$.
+
+For $0\le a<p$, $0\le b<q$ consider
+\[
+ X=(P+a,b),\qquad Y=(a,Q+b).
+\]
+They reverse with each other and with no other point by these bounds. Thus they are adjacent in each order and have the same set of predecessors outside the pair. This set is the strict prefix for slope $\lambda$ at their tie. Indeed no other point ties with them there by coprimality and the coordinate bounds, and comparisons vary linearly with slope. Write $g(Z)$ for the corrected minimum with $Z\subseteq\{X,Y\}$ added to this prefix. Put
+\[
+ \Delta(a,b)=g(\{X,Y\})-g(\{X\})-g(\{Y\})+g(\varnothing),\qquad
+ S=\sum_{a<p,\,b<q}2^{-a}3^{-b}\Delta(a,b).
+\]
+All lattice sums start at zero unless specified. In true order the larger weight comes first. Subtracting the two sums for each pair gives
+\begin{equation}\label{first}
+ \rho-R_i=\tfrac13 |2^{-P}-3^{-Q}|\,S+O(2^{-P-p}).
+\end{equation}
+Indeed, only points involved in reversals can have different increments. All remaining endpoints lie in the union of
+\[
+ \{x\ge P+p\},\quad\{y\ge Q+q\},\quad
+ \{x\ge P,\ y\ge q\},\quad\{x\ge p,\ y\ge Q\}.
+\]
+The bound follows by geometric summation since $p-\alpha q,P-\alpha Q=o(1)$.
+
+We use only the qualitative consequence of Matveev's theorem \cite[Theorem 3]{logs} that $|m\alpha-l|\gg m^{-C_0}$ for positive integers $m$ and any integer $l$, with fixed $C_0>1$. Apply the theorem to $3^m2^{-l}-1$ when $|m\alpha-l|\le1$. The same lower bound with a changed constant holds for $\theta=(1+\alpha)/3$ by clearing three. Thus for either number each successive convergent denominator is at most a fixed power of the preceding one for large indices. In particular $P\ll q^{C_0}$ and
+\begin{equation}\label{log}
+ |2^{-P}-3^{-Q}|\gg 2^{-P}q^{-C_1}
+\end{equation}
+for some fixed $C_1$. It suffices to show $2^p|S|/q^{C_1}\to\infty$ in each case.
+
+\subsection*{Effect of the correction}
+Write $c=P+a-b\bmod 3$. The insertion of $Y$ adds $e_{c-T}$ to the corrected counts regardless of $X$. For $b=0,1,2,3$ the first four strict lengths minus $P+a$ are respectively
+\[
+ (0,-1,-3,-4),\quad (2,0,-1,-3),\quad (4,2,0,-1),\quad (5,4,2,0),
+\]
+since $3/2<\lambda<5/3$. Increasing length $b$ by one gives the following changes of the corrected counts under insertion of $X$.
+\[
+\begin{array}{c|ccccc}
+ b&0&1&2&3&\ge4\\ \hline
+ \text{change}&0&e_{c-1}&e_c&e_c+e_{c-1}&e_c
+\end{array}
+\]
+The increment on adding $Y$ is the indicator that its colour is the unique minimum beforehand. Thus $\Delta$ is the change in this indicator on adding $X$, and $|\Delta|\le1$.
+
+\section{Equal colours}
+Let $T=0$. Only row $b=1$ can contribute positively, and only rows $b\ge2$ can contribute negatively. We give the necessary small calculations. Represent a vector by its sum against $1,\omega,\omega^2$, where $\omega=\exp(2\pi i/3)$. This loses only the common part of the three entries. The strict lengths at rows $b+t$ are
+\[
+ \max(0,P+a-\lfloor\lambda t\rfloor),\qquad t\ge-b.
+\]
+For the middle $Q$ rows $0\le t<Q$, their colour sum is
+\[
+ \frac{\sum_{t=0}^{Q-1}\omega^{-b-t}
+       -\omega^c\sum_{t=0}^{Q-1}\omega^{-\lfloor(1+\lambda)t\rfloor}}{1-\omega}.
+\]
+In the second sum permute residues by multiplication by $(P+Q)/3$ modulo $Q$. This gives $\sum_{t<Q}\omega^{-\lfloor3t/Q\rfloor}=\sum_{t<Q}\omega^{-t}$ by counting thirds. So these rows can be replaced for counting by $Q\bmod3$ rows starting at $b$ with length $P+a$. For $t=-j<0$ use length $P+a+\lceil j\lambda\rceil$, and for $t=Q+j$, $j\ge0$, use $\max(0,a-\lfloor j\lambda\rfloor)$. Subtracting the original correction yields the table in order $c,c+1,c+2$ with minimum subtracted.
+\[
+\begin{array}{cccc}
+\toprule
+(P,Q)\bmod3 &(a,b)&\text{corrected counts}&\Delta\\
+\midrule
+(1,2)&(0,1),(2,1)&(0,1,0)&1\\
+(2,1)&(0,1),(1,1)&(0,1,1)&0\\
+(2,1)&(2,1)&(0,0,0)&0\\
+(2,1)&(0,2)&(0,1,1)&-1\\
+\bottomrule
+\end{array}
+\]
+Thus $S\ge1/3+1/12-1/3=1/12$ for $P\equiv1$, bounding all rows $b\ge2$ by their total mass. For $P\equiv2$ positive terms require $a\ge3$, so $S\le1/12-1/9=-1/36$. This proves part 1 by \eqref{first} and \eqref{log}.
+
+\section{Finding a positive term when \texorpdfstring{$T=2$}{T=2}}
+
+In this case $Y$ has colour $c+1$. The insertion of $X$ never increases that count and never decreases the others. Therefore $\Delta\ge0$. At $b\ge4$ it suffices to find corrected counts, in the same normalization as above, of the form $(0,0,h)$ with $h>0$. We will find one for $a\le7$ and $q-b\gg q^\epsilon$ for some fixed $\epsilon>0$. Its weight alone gives $2^p S\gg 3^{q-b}$, as required.
+
+\subsection*{Sums at neighbouring fractions}
+For a coprime pair $L=(x,y)$ write
+\[
+ G_L=\sum_{t=0}^{y-1}\omega^{\lfloor t(x+y)/y\rfloor},\qquad G_{(1,0)}=0.
+\]
+Pairing $t$ with $y-t$ for $0<t<y$ shows that $G_L$ is a rational integer for $z_L=1$, and $G_L=1+K_L\omega^2$ for some integer $K_L$ for $z_L=2$. Indeed the exponents in each pair sum to $z_L-1$ modulo three, so the two nonfixed residue classes under this reflection have equal counts in the nonzero range. Put $G_F=1+K\omega^2$.
+
+For ordered neighbours $L=(x,y)<H=(x',y')$ in slope with $x'y-xy'=1$,
+\begin{align}
+ G_{L+H}&=G_L+\omega^{z_L}G_H,\label{cat}\\
+ (1-\omega^{z_H})G_L-(1-\omega^{z_L})G_H
+ &=\omega^{z_H-1}(1-\omega).\label{bez}
+\end{align}
+For \eqref{cat} the first $y$ arguments of the floor increase from those for $L$ by $t/[y(y+y')]$. At $t=y+j$, $0\le j<y'$, they equal $x+y$ plus the argument for $H$ and $(y'-j)/[y'(y+y')]$. Neither shift crosses an integer by the respective grids. The second block is empty when $y'=0$. For \eqref{bez} start at $(0,1),(1,0)$. Under subdivision into $L,L+H$ the left side is multiplied by $\omega^{z_L}$, and for $L+H,H$ it is unchanged, as follows from \eqref{cat}. This proves the identity throughout the mediant tree, including consecutive convergents and their successive mediants by the continued fraction recursion.
+
+Put $\eta=1+\alpha$ and $H_n=\sum_{t=0}^{n-1}\omega^{\lfloor t\eta\rfloor}$. At a convergent $x/y$ we have $H_y=G_{(x,y)}$ since for $t<y$ the perturbation is smaller than the grid spacing $1/y$. We seek centres $n$ such that
+\begin{equation}\label{centre}
+ n\to\infty,\qquad q-n\gg q^\epsilon,\qquad
+ n\eta=N+o(1),\qquad N\equiv1\pmod3,\quad N\in\Z .
+\end{equation}
+Write $D={\bf1}_{n\eta<N}$. We will use the combined sum
+\[
+ M=\overline{G_F}+\omega(H_n-1).
+\]
+
+\paragraph{Case $z_V=2$, $z_U=1$.}
+Set $n=v$, $N=u+v$, $J=G_U$. Then $k+1\equiv2\pmod3$. In computing $G_F$ by adding $V$ repeatedly to $U$ we may replace $k+1$ by 2. Indeed the affine map $w\mapsto G_V+\omega^{z_V}w$ has order three, and \eqref{cat} composes the maps of the two ordered neighbours. If $V<U$ in slope, \eqref{bez} gives $G_V-(1+\omega)J=1$, hence
+\[
+ G_F=(1+\omega^2)G_V+\omega J=1+(1-J)\omega^2 .
+\]
+If $U<V$, then $(1+\omega)J-G_V=\omega$, hence $G_F=J+\omega(1+\omega^2)G_V=1-J\omega^2$. Thus $J+K\in\{0,1\}$ and $M\in\{1-\omega,1\}$.
+
+\paragraph{Case $z_V=z_U=2$, $a_i\ge2$.}
+Here $k+1\equiv0\pmod3$, hence $G_F=G_U$. Take $n=2v$ and $N=2(u+v)$. For $1\le j<v$, the floors at $v+j$ and $j$ differ by $u+v$ since $|v\alpha-u|<1/q<1/(2v)$ and the rational grid has spacing $1/v$. At $j=0$ an extra $-D$ occurs. Thus
+\[
+ H_{2v}=(1+\omega^2)G_U+\omega^{2-D}-\omega^2=1-K+\omega^{2-D},
+ \qquad M=1+\omega^{3-D}.
+\]
+In both cases $q-n\ge q_{i-2}$ by the recursion, so \eqref{centre} follows from the polynomial bound for consecutive denominators.
+
+\paragraph{Case $z_V=1$.}
+Now $V,F$ are neighbours. With $J=G_V$, \eqref{bez} gives $(1+\omega)J-G_F=\omega$ for $V<F$, or $G_F-(1+\omega)J=1$ for $F<V$. Thus $J+K=1$ for $V<F$, and $0$ for $F<V$. The centre $q$ is too close to the edge of our rectangle. We move it by a return for $\theta=\eta/3$.
+
+Choose a fixed $0<\delta<1/(2C_0)$ and take the last convergent $l/m$ of $\theta$ from below with $m\le q^\delta$. Since the next such denominator is at most a fixed power of $m$, we have $m\gg q^\epsilon$ for some $\epsilon>0$. Also
+\[
+ 1/q=o(m^{-C_0}),\qquad m^{-C_0}\ll m\eta-3l<3/m .
+\]
+Thus $n=q-m$, $N=p+q-3l$ satisfy \eqref{centre} with $D=1$. For $1\le j\le m$ we have
+$\lfloor(q-j)\eta\rfloor=p+q-1-\lfloor j\eta\rfloor$
+by computing both floors at $p/q$ instead of $\alpha$. Since $\lfloor m\eta\rfloor=3l$ for large $m$, this gives
+\[
+ H_n=J-\overline{H_m},\qquad M=1+(J+K-1)\omega-\omega\overline{H_m}.
+\]
+There are only nine candidate values for $H_m$. Indeed, the fractional parts of $t\theta$ for $0\le t<m$ lie one in each interval $[j/m,(j+1)/m)$ by upward displacement of the rational grid by less than $1/m$. Write $m=3h+r_0$, $w=\lfloor2r_0/3\rfloor$. The counts in the three consecutive thirds, less $h$ in each, are
+\[
+ B=(e,w+f-e,r_0-w-f),\qquad
+ e,f\in\{0,1\}\quad(e=f=0\text{ if } r_0=0).
+\]
+This follows by counting below each of $1/3,2/3$. Thus $H_m=\sum_{j=0}^2 B_j\omega^j$.
+
+\subsection*{A finite calculation near the centre}
+Write $M=\sum_{j=0}^2 m_j\omega^j$. Reduction modulo $1-\omega$ gives
+\[
+ C_*=(P-n)\bmod3=(1-\textstyle\sum_j m_j)\bmod3
+\]
+since $\sum m_j\equiv Q+n-1$. Put $b=n+d$, $-4\le d\le1$, and
+\[
+ f(j)=1+\lfloor\alpha j\rfloor-D{\bf1}_{j=0},\qquad L=(d+2-C_*)\bmod3\in\{0,1,2\}.
+\]
+For bounded $j$ and large $i$, $\lfloor\lambda(n+j)\rfloor=\lfloor\alpha(n+j)\rfloor=N-n-1+f(j)$. The first equality holds because $0<n+j<q$ and the floors already agree for $p/q$ and $\alpha$. The second follows from \eqref{centre} and irrationality at nonzero offsets.
+
+Let $Z=\sum_l N_l\omega^{l-c}$ be the uncorrected colour sum of the strict prefix, in relative coordinates. With $\sum_{j=0}^{d}{}^*$ meaning $-\sum_{j=d+1}^{-1}$ for $d<0$ and the ordinary sum otherwise,
+\begin{align*}
+ Z={}&\frac{1}{1-\omega}\left(
+ \sum_{j=0}^{L-1}\omega^{-C_*-a+d-j}-M-
+ \sum_{j=0}^{d}{}^*\omega^{1+f(j)+j}\right)\\
+ &+\sum_{t\ge0}\omega^{-2-a-t}\sum_{h=0}^{\max(0,a-\lfloor\alpha t\rfloor)-1}\omega^h .
+\end{align*}
+Indeed in the first $b+Q$ rows the starting phases sum to the first sum since $b+Q\equiv L$. The end phases from rows $b,\ldots,b+Q-1$ sum to $\overline{G_F}$. The earlier rows $b-e$ have end phases $\omega^{1+\lfloor\eta e\rfloor}$ for $1\le e\le b$, giving the other terms involving $M$ and the signed sum. The rows from $b+Q$ onwards give the last line since $a\le7$ and the few floors stabilize. For the correction compute $d_j=f(d-j)-f(d-j-1)$ for $j=0,1,2$. Subtract $\omega^{f(d)+d}$ when $d_0=2$, or $\omega^{1+f(d)+d}$ when $(d_0,d_1,d_2)=(1,2,2)$.
+
+The following entries give $(a,d)$ producing $(0,0,h)$ with $h>0$. For $M=1-\omega,1$ with either $D$, and $M=1+\omega^{3-D}$, use $(0,-2)$. In the shifted case $D=1$, use the table.
+\[
+\begin{array}{c|cc}
+\toprule
+ B & J+K=0 & J+K=1\\
+\midrule
+(0,0,0)&(0,0)&(0,1)\\
+(0,0,1)&(0,0)&(2,1)\\
+(0,1,0)&(0,1)&(0,-4)\\
+(1,-1,1)&(1,0)&(0,0)\\
+(1,0,0)&(0,-1)&(0,0)\\
+(0,1,1)&(0,1)&(6,1)\\
+(0,2,0)&(0,-4)&(7,-4)\\
+(1,0,1)&(0,0)&(0,0)\\
+(1,1,0)&(0,-1)&(0,1)\\
+\bottomrule
+\end{array}
+\]
+To reproduce the table, accumulate each phase by adding 1 to its coordinate modulo three. To divide a triple by $1-\omega$, subtract its mean and replace the result $(x,y,z)$ by $(x,x+y,0)$, since multiplication takes cyclic differences. Finally subtract the minimum entry. The file \texttt{followup/shift.py} checks every entry by integer arithmetic. This finishes part 2 and the proof of Theorem~\ref{main}.
+
+\section{An effective application at a single index}
+
+Write $B_t=2^{2^t}$ and let $H(A)$ denote the maximum absolute coefficient of an integer polynomial $A$. The following bounds improve the height and denominator thresholds in \cite{prev}. The proof needs the sign at a specific index, so we verify the estimates there separately.
+
+\begin{thm}\label{record}
+If $\rho$ is rational, its reduced denominator exceeds $B_{79392}$. For any nonzero integer polynomial $A$ of degree at most $3302$ and $H(A)\le B_{79379}$,
+\[
+                     |A(\rho)|>B_{79405}^{-1}.
+\]
+\end{thm}
+
+\begin{proof}
+Use $i=46458$. The integer checks in \texttt{followup/record.py} give
+\[
+ (k,a_{i+2})=(19813,2),\quad z_U=0,\quad z_V=1,\quad T=2,
+\]
+\[
+ 2^{79378}\le p<2^{79379},\quad 2^{79377}\le q,\quad s<2^{79393}.
+\]
+For reproducibility, let $L_m=\log((m+1)/(m-1))$ for $m=3,5$. We bound $2^h L_m$ by summing
+$\lfloor 2^{h+1}/(m^{2j+1}(2j+1))\rfloor$ for $j\ge0$ until $m^{2j+1}>2^{h+1}$, stopping before that term. Add the number of terms plus two for an upper bound by the geometric tail. At $h=160000$ both endpoints for $1+L_5/L_3$ give identical digits through index $46460$ by the Euclidean algorithm. All intermediate numbers share these digits by the interval property.
+
+Since $i$ is even we have $p/q<\lambda<\alpha<r/s$. Use $l=123276$, $m=143069$ and $n=q-m$. Direct comparisons with $p/q,r/s$ give
+\[
+ 0<m\eta-3l<3/m,\qquad
+ \|j\alpha\|_{\mathbb R/\Z}>1/20\quad(1\le j\le7),
+\]
+where the norm is distance to the nearest integer. Hence $|n\eta-(p+q-3l)|<1/20$. Reflection at $q$ as in Section 4 gives $\lfloor n\eta\rfloor=p+q-1-3l$, so $D=1$. The floor identities for the finite calculation hold throughout the necessary offsets. Using $h=80$ in the log bounds, both endpoints give the same $\lfloor j\eta\rfloor$ for all $0\le j<m$, with residue counts $(47690,47689,47690)$. Thus $H_m=1+\omega^2$, $J+K=1$ since $V<F$, and $M=2$. At $(a,d)=(0,0)$ the corrected triple is $(0,0,1)$, giving $S\ge3^{m-q}$.
+
+Here $\xi>2$, so $1>|P-\alpha Q|=(\xi-1)/(q+\xi s)>1/(3s)$ by unimodularity. The inequality $1-2^{-x}\ge x/2$ on $[0,1]$ gives $|2^{-P}-3^{-Q}|>2^{-P}/(6s)$. The absolute error in \eqref{first} is at most $18\cdot2^{-P-p}$ by the four geometric sums, using $|h-h'|\le2$, $3^{-q}<2^{1-p}$ and $3^{-Q}<2^{1-P}$. The main term is greater than
+\[
+ 2^{-P-p}\frac{3^m}{36s}>2^{60000-P-p},
+\]
+using $3^{-q}>2^{-p-1}$. In particular, with $R=R_i$ and $D_i$ as above,
+\begin{equation}\label{both}
+ 2^{-P-p}<\rho-R<2^{3-P},\qquad D_i<2^{6p+14},
+\end{equation}
+where the upper bounds come from \cite[Lemma 4]{prev}. If $\rho$ has denominator $B$, then $BD_i(\rho-R)\ge1$, so $B>2^{P-6p-17}>B_{79392}$.
+
+Let $d=\deg A$ and write $A(X)=\sum_{j=0}^d c_j(X-R)^j$, with $e$ the first index with $c_e\ne0$. Then $|c_e|\ge D_i^{-(d-e)}$ by clearing powers of the denominator of $R$. As $|R|<2$, we have $\sum_j|c_j|\le(d+1)3^d H(A)<2^{5300}H(A)$. In fact the following calculation works for any $H(A)\le2^{P-d(6p+14)-5400}$, which covers the stated heights since $P=19814p+u$. By \eqref{both},
+\[
+ \left|\sum_{j>e} c_j(\rho-R)^{j-e}\right|<2^{-d(6p+14)-97}
+ <\tfrac12 D_i^{-(d-e)} .
+\]
+This handles even the possibility $A(R)=0$. Consequently
+\[
+ |A(\rho)|>\tfrac12\, 2^{-e(P+p)} D_i^{-(d-e)}
+ \ge 2^{-1-d(P+p)}>B_{79405}^{-1}
+\]
+by $6p+14<P+p$ and $1+3302(P+p)<2^{79405}$.
+\end{proof}
+
+\section{Scope}
+Among indices $1$ through $46458$, the finite scan in \texttt{followup/scan.py} finds $9101$ with $z_V\ne0$ and $k\ge5$. Of these, $3061$ satisfy the congruence in part 1 and $2231$ satisfy the hypotheses in part 2. These are counts of the patterns. The sign estimates are asymptotic except where made effective in Section 5.
+
+These signs do not establish recurrence for $\log_2 3$. For example, arbitrarily long initial continued fraction data followed by any infinite tail of ones and twos give no late $k\ge5$. There are uncountably many such extensions, including transcendental numbers with irrationality exponent two. Even unbounded digits need not suffice. Extend any prefix to a pair with $z_V=0$ by one suitable positive digit if necessary, then alternate an increasing digit and the digit 3. The next residue is $z_U\ne0$, and the following one is again zero. Every large digit then follows a pair with zero residue. These examples concern the information required about the continued fraction.
+
+\smallskip
+\noindent\textbf{Provenance.} OpenAI Codex (GPT-6) developed and checked the arguments and code under the submitter's direction. No formal proof or independent human verification is claimed.
+
+\begin{thebibliography}{4}
+\bibitem{problem} T. Bloom, \href{https://www.erdosproblems.com/168}{Erd\H os Problem 168}.
+\bibitem{lly} J. Li, S. Li and X. Yang,
+\href{https://arxiv.org/abs/2612.11149v1}{\emph{An exact formula for the density of sets without $\{n,2n,3n\}$}}, arXiv:2612.11149v1 (2026), Theorems 1.1 and 1.2.
+\bibitem{prev} T. Montero Canete,
+\href{https://github.com/mocca95/erdos-168-density/blob/bef51385a332d090de3b5e8b29583c0d475e3524/output/pdf/paper.pdf}{\emph{Rational approximations to the density in Erd\H os problem 168}}, research note (2026).
+\bibitem{logs} Y. Bugeaud, F. Luca, M. Mignotte and S. Siksek,
+\href{https://www.numdam.org/item/10.5802/jtnb.642.pdf\#page=17}{\emph{Almost powers in the Lucas sequence}}, J. Th\'eor. Nombres Bordeaux 20 (2008), 555--600, Section 8.2.
+\end{thebibliography}
+\end{document}

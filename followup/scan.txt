@@ -1,0 +1,59 @@
+index 527 z_U 0 z_V 2 T 0 a_i 1 k 3308
+index 1603 z_U 1 z_V 1 T 0 a_i 1 k 1192
+index 3391 z_U 1 z_V 1 T 1 a_i 1 k 3095
+index 3871 z_U 2 z_V 1 T 2 a_i 1 k 1943
+index 4122 z_U 0 z_V 1 T 1 a_i 2 k 1053
+index 4311 z_U 0 z_V 1 T 0 a_i 44 k 8228
+index 4773 z_U 0 z_V 1 T 2 a_i 3 k 1285
+index 8159 z_U 0 z_V 1 T 2 a_i 1 k 1486
+index 9405 z_U 2 z_V 1 T 0 a_i 1 k 1089
+index 9818 z_U 1 z_V 2 T 1 a_i 3 k 1244
+index 10519 z_U 1 z_V 2 T 0 a_i 2 k 3834
+index 11588 z_U 1 z_V 1 T 1 a_i 19 k 7379
+index 11930 z_U 1 z_V 1 T 1 a_i 1 k 1706
+index 12108 z_U 2 z_V 1 T 2 a_i 1 k 1109
+index 12339 z_U 0 z_V 1 T 1 a_i 1 k 1197
+index 12458 z_U 1 z_V 1 T 1 a_i 10 k 1790
+index 13505 z_U 0 z_V 1 T 2 a_i 5 k 1624
+index 14006 z_U 0 z_V 1 T 2 a_i 7 k 1354
+index 14381 z_U 2 z_V 2 T 1 a_i 1 k 2931
+index 14425 z_U 0 z_V 1 T 0 a_i 2 k 1625
+index 15120 z_U 0 z_V 1 T 1 a_i 1 k 4305
+index 16095 z_U 1 z_V 1 T 1 a_i 2 k 1163
+index 16398 z_U 1 z_V 1 T 2 a_i 1 k 1023
+index 18274 z_U 2 z_V 1 T 1 a_i 1 k 1081
+index 19447 z_U 1 z_V 2 T 0 a_i 4 k 1266
+index 22906 z_U 1 z_V 2 T 2 a_i 2 k 2776
+index 23256 z_U 0 z_V 1 T 0 a_i 5 k 3686
+index 24169 z_U 2 z_V 2 T 0 a_i 1 k 1408
+index 24624 z_U 1 z_V 1 T 2 a_i 3 k 2730
+index 25612 z_U 2 z_V 2 T 1 a_i 4 k 1002
+index 25718 z_U 1 z_V 2 T 1 a_i 2 k 9053
+index 25732 z_U 2 z_V 1 T 2 a_i 1 k 3119
+index 26281 z_U 2 z_V 1 T 1 a_i 3 k 4774
+index 27416 z_U 2 z_V 2 T 1 a_i 1 k 1299
+index 28358 z_U 1 z_V 2 T 1 a_i 1 k 3746
+index 31253 z_U 1 z_V 2 T 0 a_i 8 k 1335
+index 31834 z_U 2 z_V 2 T 0 a_i 5 k 1708
+index 32213 z_U 1 z_V 1 T 2 a_i 1 k 1368
+index 33174 z_U 2 z_V 1 T 2 a_i 1 k 1535
+index 34377 z_U 0 z_V 2 T 1 a_i 2440 k 5056
+index 34711 z_U 2 z_V 2 T 2 a_i 2 k 1310
+index 34772 z_U 1 z_V 2 T 2 a_i 13 k 1504
+index 36098 z_U 0 z_V 1 T 1 a_i 1 k 1770
+index 38559 z_U 0 z_V 2 T 2 a_i 3 k 1086
+index 39257 z_U 1 z_V 2 T 2 a_i 1 k 1069
+index 39348 z_U 1 z_V 2 T 0 a_i 2 k 1236
+index 39415 z_U 1 z_V 2 T 1 a_i 7 k 3107
+index 40580 z_U 2 z_V 2 T 1 a_i 1 k 2193
+index 40865 z_U 1 z_V 1 T 0 a_i 1 k 2929
+index 43103 z_U 1 z_V 2 T 2 a_i 1 k 9655
+index 43266 z_U 2 z_V 2 T 2 a_i 1 k 3212
+index 45022 z_U 2 z_V 2 T 1 a_i 4 k 2778
+index 46458 z_U 0 z_V 1 T 2 a_i 1 k 19813
+indices 1 through 46458
+eligible 9101
+example 463
+outside 3809
+part 1 3061
+part 2 2231
