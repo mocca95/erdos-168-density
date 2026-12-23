@@ -1,0 +1,16 @@
+prefix size 1345
+M = 1415232 and 0.36 < fractional part of M*rho < 0.37
+index bits(p) bits(q) next (p+q)%3
+46296 79109 79108 10 1
+46304 79120 79119 10 2
+46309 79128 79128 14 1
+46458 79379 79378 19813 1
+first three rows: all six pairwise gcds are 1
+8/5 tie -1, 2691 points, rectangle 27 x 17, discrepancies 0, reduced denominator bits 47
+8/5 tie +1, 2691 points, rectangle 27 x 17, discrepancies 171, reduced denominator bits 45
+19/12 tie +1, 12971 points, rectangle 84 x 53, discrepancies 0, reduced denominator bits 109
+19/12 tie -1, 12971 points, rectangle 84 x 53, discrepancies 1080, reduced denominator bits 118
+65/41 tie -1, 138486 points, rectangle 149 x 94, discrepancies 0, reduced denominator bits 396
+65/41 tie +1, 138486 points, rectangle 149 x 94, discrepancies 3004, reduced denominator bits 393
+8/5 shift 8, counterexample (a,b,before,after): (5, 1, 0, 1)
+11/7 shift 33, counterexample (a,b,before,after): (6, 1, 1, 0)

@@ -1,0 +1,11 @@
+points t<=2**64 1345
+M*rho endpoint 1133552.36738944249124841368
+M*rho endpoint 1133552.36738944249124841375
+row 46296 79109 79108 10 1
+row 46304 79120 79119 10 2
+row 46309 79128 79128 14 1
+row 46458 79379 79378 19813 1
+Both endpoints strictly within the cylinder through digit 46459
+gcds 1 1
+gcds 1 1
+gcds 1 1

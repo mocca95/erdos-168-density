@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{15374C}
+\definecolor{accent}{HTML}{006964}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Rational approximations to the density in Erdos problem 168},pdfauthor={Tony Montero Canete}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Erd\H os problem 168 \quad $\cdot$ \quad Rational approximations}
+\fancyhead[R]{\small\color{ink}Tony Montero Canete}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent} ERD\H OS PROBLEM 168 \quad / \quad RESEARCH NOTE \hfill 23 December 2026}
+\par\bigskip
+\noindent{\LARGE\bfseries\color{ink} Rational approximations to the density\\[3pt] in Erd\H os problem 168\par}
+\medskip
+\noindent Tony Montero Canete
+\par\bigskip
+\noindent\textbf{Abstract.}
+Let $\rho$ be the limiting maximum proportion of integers in $[1,N]$ one can keep while avoiding all triples $\{n,2n,3n\}$. We turn the corrected colour formula of Li, Li and Yang into rational approximations by changing the order of the exponent lattice. An exact computation with four convergents of $\log_2 3$ rules out every nonzero integer polynomial relation of degree at most $3302$ and height at most $2^{2^{79000}}$. We also give a sufficient condition for transcendence involving clusters of three convergents. We do not know if the clusters recur, and irrationality remains open.
+
+\section{Results}
+
+Let $F(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ containing no triple $\{n,2n,3n\}$ for a positive integer $n$. Erd\H os problem 168 asks for the value of $\rho=\lim_{N\to\infty}F(N)/N$ and whether it is irrational \cite{problem}. Graham, Spencer and Witsenhausen \cite{gsw} proved existence. Li, Li and Yang \cite{lly} evaluated the component minima in their series, obtaining $\rho=0.80096575500655\ldots$. We use their formula to study the second question.
+
+Write $B_t=2^{2^t}$ and let $H(P)$ be the largest absolute coefficient of $P$.
+
+\begin{thm}\label{finite}
+If $0\ne P\in\Z[X]$, $\deg P\le3302$ and $H(P)\le B_{79000}$, then
+\[
+                  \abs{P(\rho)}>B_{79400}^{-1}.
+\]
+In particular, if $\rho$ is rational its reduced denominator exceeds $B_{79000}$.
+\end{thm}
+
+Write $\alpha=\log_2 3=[a_0;a_1,a_2,\ldots]$ and let $p_i/q_i$ be its regular continued fraction convergents, starting at index zero. Call an index $i$ \emph{eligible} if
+\[
+             3\nmid (p_i+q_i) \qquad\text{and}\qquad a_{i+1}\ge5.
+\]
+\begin{thm}\label{infinite}
+If $\rho$ is algebraic, then for every sufficiently large real $Q$, at most two eligible indices have
+\[
+                       Q\le q_i\le 2^{78990}Q.
+\]
+Consequently, if such intervals contain three eligible denominators for arbitrarily large $Q$, then $\rho$ is transcendental.
+\end{thm}
+
+The proof for algebraic irrational values uses the $S$-adic Subspace Theorem. The rational case uses only integer arithmetic and the finite bound. Infinitely many occurrences of four consecutive digits $7,7,7,7$ would suffice, as shown in Section~\ref{clusters}.
+
+\newpage
+\section{Changing the lattice order}
+
+On $\Z_{\ge0}^2$ use the order of increasing $a+\alpha b$ for $(a,b)$. This is the order of $2^a3^b$, with no ties. For any finite initial segment let $N_c$ count the points of colour $a+2b\equiv c\pmod3$, let $\ell_j$ denote the number of points in row $b=j$, and put $d_j=\ell_j-\ell_{j+1}$. With only colour subscripts reduced modulo three and $e_c$ a coordinate vector, set
+\[
+ \gamma=\begin{cases}
+ e_{\ell_0-1}&d_0=2,\\
+ e_{\ell_0}&(d_0,d_1,d_2)=(1,2,2),\\
+ 0&\text{otherwise},
+ \end{cases}
+ \qquad g=\min_{c=0,1,2}(N_c-\gamma_c).
+\]
+Write $h(a,b)$ for the increment of $g$ on inserting $(a,b)$. By Theorems 1.1 and 1.2 of \cite{lly}, $g$ is the minimum number of points meeting every corner $\{(x,y),(x+1,y),(x,y+1)\}$ in this initial segment and
+\begin{equation}\label{series}
+             \rho=1-\frac13\sum_{a,b\ge0}h(a,b)2^{-a}3^{-b}.
+\end{equation}
+Thus $h\in\{0,1\}$, since adding the new point to an old cover suffices.
+
+Fix a convergent $p/q=p_i/q_i$ with $q\ge4$, $1<p/q<5/3$ and $3\nmid(p+q)$. Write $r/s=p_{i+1}/q_{i+1}$ and $k=a_{i+1}$. Put $\sigma=\operatorname{sgn}(\alpha-p/q)$. Replace the order by lexicographic order on
+\[
+                         (qa+pb,\ \sigma b).
+\]
+The second coordinate resolves every tie in the same direction as $\alpha$. Define $h'$ by the same colour and correction rules in this order. We use no optimality claim in the new order. Each corrected count changes by an integer between $-1$ and $2$, so the minimum does too. Put
+\[
+ R_i=1-\frac13\sum_{a,b\ge0}h'(a,b)2^{-a}3^{-b},
+ \qquad D_i=C(8^p-1)(27^q-1),\quad C=2^5 3^5.
+\]
+
+\begin{lem}\label{period}
+The increments in the new order satisfy
+\[
+ h'(a+3p,b)=h'(a,b)\quad(a\ge5),\qquad
+ h'(a,b+3q)=h'(a,b)\quad(b\ge4).
+\]
+In particular $D_i R_i\in\Z$.
+\end{lem}
+
+\begin{proof}
+Consider both the strict and weak initial segments at $(a,b)$, so their difference consists just of this point. Translating the cutoff by $(3p,0)$ translates each segment and adds a strip in columns $0\le x<3p$. The strip is the same for the strict and weak cutoffs. If its column heights are $H_x$, then
+\[
+                         H_{x+p}=H_x-q\qquad(0\le x<2p).
+\]
+Indeed the upper cutoffs for $y$ are $b+q(a+3p-x)/p$. They are positive, and decrease by $q$ at each step of $p$ columns. Every tie in the strip has $y>b$, so the endpoint convention is uniform.
+
+Let $\omega$ be a primitive cube root of unity. The colour sum of the strip is
+\[
+             \sum_{x=0}^{3p-1}\omega^x\frac{1-\omega^{2H_x}}{1-\omega^2}=0.
+\]
+The constant part sums to zero over $3p$ columns. For the other part group columns $x,x+p,x+2p$ with $0\le x<p$. Their ratio is $\omega^{p-2q}\ne1$ because $p-2q\equiv p+q\pmod3$. Vanishing means that all three colour counts increase equally, since the translation preserves colours. For $a\ge5$ even the original strict segment has a point in each of the first four rows, as $3p/q<5$. Their lengths all grow by $3p$, so both corrections are unchanged. Taking the difference of the two minima proves the first identity.
+
+For translation by $(0,3q)$ the added strip is in rows $0\le y<3q$, whose cutoffs for $x$ are $a+p(b+3q-y)/q$. All ties here have $y<b+3q$. The row lengths $K_y$ satisfy $K_{y+q}=K_y-p$ for $y<2q$. The sum is now $\sum_y\omega^{2y}(1-\omega^{K_y})/(1-\omega)$, which vanishes by grouping with ratio $\omega^{2q-p}$. If $b\ge4$ the first four rows were already strictly below the cutoff row. Their tie conventions persist and each length increases by $3p$, preserving the corrections. This proves the second identity.
+
+Split the double sum at $a=5$ and $b=4$. A periodic tail in $a$ introduces the geometric factor $2^{3p}/(2^{3p}-1)$, with possible powers of two in the denominator bounded by $2^5$ after summing one period. The corresponding bounds in $b$ are $3^{3q}/(3^{3q}-1)$ and $3^4$. Including $1/3$ gives the asserted denominator.
+\end{proof}
+
+\begin{lem}\label{error}
+We have $h'(a,b)=h(a,b)$ for $0\le a<p+r$, $0\le b<q+s$. Moreover
+\begin{equation}\label{bounds}
+ D_i<2^{6p+14},\qquad
+ \abs{\rho-R_i}\le2(2^{-p-r}+3^{-q-s})< 2^{3-p-r}.
+\end{equation}
+\end{lem}
+\begin{proof}
+An inversion between two points would require opposite coordinate changes of magnitudes $l,m>0$ with $l/m$ strictly between $p/q$ and $\alpha$. Ties at $p/q$ cannot invert. Since $\alpha$ lies between consecutive convergents, $(l,m)$ is a positive linear combination of $(p,q)$ and $(r,s)$. Both coefficients are integers by unimodularity. Thus $l\ge p+r$ and $m\ge q+s$. One of the points has first coordinate at least $l$ and the other has second coordinate at least $m$. Neither can be inside the stated rectangle. Hence at every point inside, both initial segments agree as sets, which suffices for equality of increments.
+
+Outside the rectangle bound the difference of the increments by $2$ and sum the two geometric tails in \eqref{series}. The last inequality follows from $\abs{p+r-\alpha(q+s)}<1$ since the signed errors have opposite signs and magnitude below one. Also $\abs{p-\alpha q}<1/s\le1/4$, so $\log_2 D_i<13+3p+3\alpha q<6p+14$.
+\end{proof}
+
+\section{Three rational approximations and a fourth}
+
+\begin{lem}\label{gcd}
+For three distinct indices of the kind used in Lemma~\ref{period}, let
+$u_{ij}=\gcd(p_i,p_j)$ and $v_{ij}=\gcd(q_i,q_j)$. Then
+\[
+              \gcd_i D_i \ \mid\ C
+              \prod_{i<j}(8^{u_{ij}}-1)(27^{v_{ij}}-1).
+\]
+If all six gcds are one, the left side divides $M=C\cdot7\cdot26=1415232$.
+\end{lem}
+
+\begin{proof}
+For each prime separately, take the largest valuation across the three pairwise gcds of $8^{p_i}-1$, and similarly for $27^{q_i}-1$. At most one index exceeds the first threshold for its first factor, and at most one exceeds the second for its second factor. A third index meets both bounds. Now use $\gcd(b^x-1,b^y-1)=b^{\gcd(x,y)}-1$ and restore the common factor $C$. When the six gcds of exponents are one, the two valuation thresholds are those of $7$ and $26$.
+\end{proof}
+
+The following finite data are certified in Section~\ref{cert}. Here $L(x)=\lfloor\log_2 x\rfloor+1$ for positive integers.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$i$ & $L(p_i)$ & $L(q_i)$ & $a_{i+1}$ & $(p_i+q_i)\bmod 3$\\
+\midrule
+46296 &79109&79108&10&1\\
+46304 &79120&79119&10&2\\
+46309 &79128&79128&14&1\\
+46458 &79379&79378&19813&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first three rows the six gcds in Lemma~\ref{gcd} are one. We also have
+\begin{equation}\label{tiny}
+                 0.36<M\rho-\lfloor M\rho\rfloor<0.37 .
+\end{equation}
+
+\begin{prop}\label{rational}
+For every rational $u/v$ in lowest terms with $1\le v\le B_{79000}$,
+\[
+                     \abs{\rho-u/v}> B_{79132}^{-1}.
+\]
+\end{prop}
+\begin{proof}
+Suppose otherwise. In each of the first three rows we have $2^{79108}\le p<2^{79128}$ and $r\ge10p$. Hence $D_i<B_{79131}$, and
+\[
+ vD_i\abs{R_i-u/v}
+ \le B_{79000}\left(2^{17-4p}+B_{79131}/B_{79132}\right)<1.
+\]
+By Lemma~\ref{period} this forces $R_i=u/v$ for all three rows. Thus $v$ divides $M$ by Lemma~\ref{gcd}. But then $M\rho$ is within $M/B_{79132}$ of an integer, contradicting \eqref{tiny}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Use the fourth row and abbreviate $R=R_i$, $D=D_i$. Now $2^{79378}\le p<2^{79379}$ and $r\ge19813p$. By Lemma~\ref{error}, $\abs{R-\rho}< B_{79132}^{-1}$. If $P(R)=0$, the rational root theorem bounds the reduced denominator of $R$ by $H(P)\le B_{79000}$, contrary to Proposition~\ref{rational}. Thus $\abs{P(R)}\ge D^{-3302}$.
+
+On $[-2,2]$, which contains $\rho$ and $R$, we have
+$\abs{P'}\le3302^2\cdot 2^{3302}B_{79000}<B_{79001}$. Since $6\cdot3302=19812$, we obtain
+\[
+ D^{3302}\abs{P(R)-P(\rho)}
+ < B_{79001}\,2^{3302(6p+14)+3-19813p}
+ =B_{79001}\,2^{46231-p}<1/2.
+\]
+Consequently $\abs{P(\rho)}>1/(2D^{3302})>B_{79400}^{-1}$, using $1+3302(6p+14)<2^{79400}$. The denominator claim also follows directly from Proposition~\ref{rational}.
+\end{proof}
+
+\section{The algebraic alternatives}\label{clusters}
+
+Put $W=2^{78990}$. All sufficiently large convergents satisfy $q\ge4$ and $1<p/q<5/3$. For eligible indices in this range, $p_{i+1}=a_{i+1}p_i+p_{i-1}$ gives
+\begin{equation}\label{decay}
+           D_i\abs{R_i-\rho}< 2^{17+5p_i-p_{i+1}}
+                            \le 2^{17-p_{i-1}}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{infinite}]
+Suppose that there are triples of eligible indices $i<j<l$ with $q_l\le Wq_i$ and $i$ arbitrarily large.
+
+\emph{Rational case.} If $\rho=u/v$ in lowest terms with $v>0$, then \eqref{decay} forces $R_i=\rho$ for every sufficiently large eligible index. Hence $v$ divides each of the three denominators $D$ in any sufficiently late triple. For two indices $h<t$ in the triple,
+\[
+ 0<\abs{p_hq_t-p_tq_h}<
+               q_t/q_h+q_h/q_t\le 2W
+\]
+by the convergent inequalities. Both gcds for this pair divide the determinant. Lemma~\ref{gcd} gives
+\[
+          \log_2 v < 13+3\cdot 2W(3+\log_2 27)<2^{79000},
+\]
+contradicting Proposition~\ref{rational}.
+
+\emph{Algebraic irrational case.} Pass to an infinite sequence of middle indices $j$. For $p=p_j$ and $q=q_j$ we have $p_{j-1}\ge q_{j-1}\ge q_i\ge q/W>p/(2W)$. Write
+\[
+       X=8^p,\qquad Y=27^q,\qquad T=D_jR_j\in\Z,\qquad
+       \mathbf{x}=(XY,X,Y,1,T).
+\]
+Use the $S$-adic Subspace Theorem of Schlickewei in the form of \cite[Theorem 2.3]{bilu}, with places $\infty,2,3$. At the finite places use all five coordinate forms. At infinity keep the first four and replace the fifth by
+\[
+                   T-C\rho(XY-X-Y+1)
+\]
+in the indicated coordinates. Each family is linearly independent with algebraic coefficients. The first four entries are products of powers of $2$ and $3$, so their contributions to the product of absolute values over the three places cancel exactly. The finite absolute values of $T$ are at most one. By \eqref{decay} the full product is less than $2^{17-p/(2W)}$. The maximum norm of $\mathbf x$ is below $2^{7p}$ for large $p$ by \eqref{bounds} and $R_j\to\rho$. Thus the product is smaller than $\|\mathbf{x}\|_\infty^{-1/(20W)}$ eventually.
+
+The theorem puts infinitely many of these vectors in one proper rational subspace. Write a nontrivial rational relation there as
+\[
+                         AXY+BX+EY+F+GT=0 .
+\]
+Dividing by $XY$ and taking the limit gives $A+GC\rho=0$. Irrationality forces $A=G=0$. Also $X/Y\to1$ since $p-\alpha q\to0$, so $B+E=0$. Finally $X-Y$ is unbounded in absolute value along this sequence. Indeed
+\[
+ X-Y=(2^p-3^q)(2^{2p}+2^p3^q+3^{2q}),
+\]
+whose first factor is a nonzero integer. Thus $B=E=F=0$, a contradiction.
+\end{proof}
+
+\paragraph{A restriction on individual digits.}
+If $\rho$ is algebraic irrational, only finitely many eligible $i$ can have $a_{i+1}\ge6$. Indeed, \eqref{decay} then gives $D_i\abs{R_i-\rho}<2^{17-p_i}$, so the same Subspace Theorem argument applies directly. Under the same hypothesis, along any strictly increasing sequence of eligible indices with $a_{i+1}=5$ one must have $a_i\to\infty$. Otherwise $a_i\le A$ on a subsequence and $p_{i-1}\ge p_i/(A+1)$ there. Again \eqref{decay} gives exponential decay in $p_i$, and the proof applies with exponent $1/(20(A+1))$.
+
+\paragraph{A sufficient pattern.}
+For the example of four consecutive sevens, consider the four indices immediately preceding the respective digits. The absolute pairwise determinants are $1,7,50$ according to the index gap. None vanishes modulo three, so at most one column $(p_i,q_i)$ belongs to the line $p_i+q_i=0$ modulo three. The other three qualify, and the denominator ratio is at most $8^3<W$. This is a sufficient pattern only. The finite data do not establish its recurrence, or that of the more general triples.
+
+\section{Reproducing the certificate}\label{cert}
+
+Run \texttt{python3 certificate.py} without optimization. Only integer arithmetic in the Python standard library is needed. The program never constructs the enormous integers $D_i$ or $B_t$ used in the proof.
+
+\paragraph{The four rows.}
+For $S=2^{160000}$ and $m=3,5$ use
+\[
+ S\log\frac{m+1}{m-1}
+        =\sum_{n\ge0}\frac{2S}{(2n+1)m^{2n+1}},
+\]
+where $\log$ denotes the natural logarithm. Start with $\lfloor 2S/m\rfloor$ and divide by $m^2$ with downward rounding at each step. This gives exactly $\lfloor 2S/m^{2n+1}\rfloor$ by nested integer division. Divide downwards by $2n+1$ to get the floor of each term. At the first zero of the power register, say at $n=t$, the remaining sum is less than $\sum_{j\ge0}m^{-2j}<2$. Thus the accumulated integer and that integer plus $t+2$ enclose the scaled logarithm.
+
+If $(u,U)$ and $(w,V)$ are the resulting intervals for $S\log 2$ and $S\log(3/2)$ respectively, then
+\[
+                (U+w)/U<\alpha<(u+V)/u.
+\]
+Apply Euclidean division to both endpoints. A common digit prefix is shared by every interior point, by monotonicity on each continued fraction cylinder. The program checks agreement through $a_{46459}$ and uses the recurrence starting at $(p_{-2},q_{-2})=(0,1)$, $(p_{-1},q_{-1})=(1,0)$. At each selected row it also checks determinant one in absolute value and that both endpoints are strictly between the two successive convergents. It verifies all tabulated entries and the six gcds directly.
+
+\paragraph{Distance from an integer.}
+For \eqref{tiny} set $N=64$, $A=2^N$, $B=3^N$. Sort the $1345$ pairs with $2^a3^b\le A$ by their integer weights. Apply the corrections in Section 2 to compute the truncated value $\rho_0$ in \eqref{series} with common denominator $3AB$. In each row $0\le b\le N$ the omitted weights $2^{-a}3^{-b}$ sum to at most $2/A$, and all rows $b>N$ together contribute $1/B$. Thus
+\[
+               0\le\rho_0-\rho\le \frac{2(N+1)B+A}{3AB}.
+\]
+The two endpoints, multiplied by $M$, lie strictly between the same integer plus $0.36$ and that integer plus $0.37$. This proves \eqref{tiny}. The additional script \texttt{experiments.py} tests finite examples of the order comparison and both periods. These tests are separate from the proof. A second implementation, \texttt{crosscheck.py}, uses the series for $-\log(1-1/m)$ with $m=2,3$ and sums the density by parts.
+
+\paragraph{Scope and assistance.}
+This is a partial result on the second question. It depends on the corrected colour formula in \cite{lly}. The computation here does not reverify that theorem. OpenAI Codex (GPT-6) developed the arguments, wrote the note and programs, and ran the checks under the submitter's direction. Two further GPT-6 agents reviewed the reasoning and the certificate. No independent human or formal verification of this note is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{problem} T. Bloom, \href{https://www.erdosproblems.com/168}{Erd\H os Problem 168}.
+See also the \href{https://erdosproblemaday.com/problem/168}{tracker} and the
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/168.lean}{Formal Conjectures statement}.
+\bibitem{gsw} R. L. Graham, J. H. Spencer and H. S. Witsenhausen,
+\emph{On extremal density theorems for linear forms}, in \emph{Number Theory and Algebra}, H. Zassenhaus (ed.), Academic Press, 1977, 103--109.
+\bibitem{lly} J. Li, S. Li and X. Yang,
+\href{https://arxiv.org/abs/2612.11149v1}{\emph{An exact formula for the density of sets without $\{n,2n,3n\}$}}, arXiv:2612.11149v1, 2026.
+\bibitem{bilu} Y. F. Bilu,
+\href{https://arxiv.org/abs/0907.2098}{\emph{The many faces of the Subspace Theorem}}, Ast\'erisque 317 (2008), 1--38, Theorem 2.3 in the preprint.
+\end{thebibliography}
+\end{document}
