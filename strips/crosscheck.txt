@@ -1,0 +1,1 @@
+exponent < 1024 points 331624 compared 327536 ties in each coordinate 49418 48610

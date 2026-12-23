@@ -1,0 +1,371 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{15374C}
+\definecolor{accent}{HTML}{006964}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Transcendental strips in Erdos problem 168},pdfauthor={Tony Montero Canete}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Erd\H os problem 168 \quad $\cdot$ \quad Transcendental strips}
+\fancyhead[R]{\small\color{ink}Tony Montero Canete}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent} ERD\H OS PROBLEM 168 \quad / \quad RESEARCH NOTE \hfill 24 December 2026}
+\par\bigskip
+\noindent{\LARGE\bfseries\color{ink} Transcendental strips in the density series\\[3pt] of Erd\H os problem 168\par}
+\medskip
+\noindent Tony Montero Canete
+\par\bigskip
+\noindent\textbf{Abstract.}
+We prove a repetition theorem for partial sums of an irrational rotation coded by thirds of the circle. Applied to the corrected colour formula of Li, Li and Yang, it gives a rational-or-transcendental dichotomy for every finite rational combination of rows or of columns, in every integer base. In particular every truncation of the density series to finitely many initial columns, retaining all rows, is transcendental. Irrationality of the full density remains open.
+
+\section{Results}
+
+Let $h(a,b)$ be the increase in the minimum number of points meeting every lattice corner $\{(i,j),(i+1,j),(i,j+1)\}$ when $(a,b)$ enters the nonnegative quadrant ordered by $2^a3^b$. Thus $h(a,b)\in\{0,1\}$. In problem 168 the limiting maximal density of a set avoiding $\{n,2n,3n\}$ in initial intervals is \cite{lly}
+\[
+ \rho=1-\tfrac13 H(1/2,1/3),\qquad H(x,y)=\sum_{a,b\ge0} h(a,b)x^ay^b .
+\]
+For an integer $C\ge2$ write $X_b(C)=\sum_{a\ge0}h(a,b)C^{-a}$ and $Y_a(C)=\sum_{b\ge0}h(a,b)C^{-b}$. These differ by a factor $C$ from the normalization in \cite{old}.
+
+\begin{thm}\label{dichotomy}
+For every $C\ge2$, any finite rational linear combination of the $X_b(C)$ is rational or transcendental. The same holds for the $Y_a(C)$, separately.
+\end{thm}
+
+\begin{thm}\label{positive}
+Any nonnegative rational weighting of finitely many columns $Y_a(C)$ with positive weight at $a=0$ gives a transcendental number. The same holds for rows $X_b(C)$ with $b\ge4$ and positive weight at $4$.
+\end{thm}
+
+In particular the numbers $1-\tfrac13\sum_{a=0}^A2^{-a}Y_a(3)$ are transcendental for every $A\ge0$ and converge to $\rho$. Theorem~\ref{dichotomy} also applies to signed combinations and includes the initial rows $0\le b\le3$. It upgrades the irrational values in the independent subfamilies of \cite{old} to transcendental values. It makes no claim of algebraic independence.
+
+Rusakiewicz Serna \cite{rus} proved irrationality for nonnegative rational combinations of $X_b(2)$ starting at $b=4$ with positive weight at 4. We use his idea of long simultaneous constant blocks. Our additional ingredients are repetitions of length comparable to their location, the criterion of Adamczewski and Bugeaud \cite{ab}, and a vertical analogue. Yang \cite{yang} studies an auxiliary observable on dyadic rays.
+
+\section{Repeated blocks for rotations by thirds}
+
+Let $\omega=\exp(2\pi i/3)$ and $E(k)=\omega^k$. For any irrational $\theta$ define
+\[
+ f(x)=E(\lfloor3x\rfloor),\qquad S_n=\sum_{j=1}^n f(j\theta),\qquad S_0=0 .
+\]
+The following lemma is about exact equality of partial sums, even if they are unbounded.
+
+\begin{lem}\label{repetition}
+There are triples of integers $0\le r<s$, $L>0$, with $s-r\to\infty$, $s=O(s-r)$ and $s=O(L)$, such that
+\[
+ S_{r+t}=S_{s+t}\qquad(0\le t\le L).
+\]
+\end{lem}
+
+\begin{proof}
+Let $p_i/q_i$ be the convergents of $\theta$, write $\delta_i=q_i\theta-p_i$ and omit small indices. We use
+\[
+ (q_i+q_{i+1})^{-1}<|\delta_i|<q_{i+1}^{-1},\qquad
+ \|k\theta\|\ge|\delta_{i-1}|\quad(1\le k<q_i),
+\]
+where $\|\cdot\|$ denotes distance to the nearest integer. Call a ratio large if $q_{i+1}>100q_i$.
+
+\paragraph{Bounded runs.}
+Suppose infinitely often none of the ratios at $i,\ldots,i+49$ is large. Put $Q=q_i$. Use the twenty denominators $q_{i+12+2j}$, $0\le j<20$. Their subset sums $n$ are separated by at least $q_{i+12}$ since each denominator exceeds twice the preceding selected one. Also $n\le 2\cdot100^{50} Q$, and
+\[
+ \|n\theta\|\le\sum_{j=0}^{19}1/q_{i+12+2j}<1/(32Q).
+\]
+Every block of $q_k$ consecutive terms of $f(j\theta)$ has both coordinates in the basis $1,\omega$ bounded in absolute value by 5. Indeed its points are a translated $q_k$-grid displaced in one direction by less than $1/q_k$. In each third the grid count is a floor or ceiling of $q_k/3$. At most one point can enter and one leave, so differences between sector counts are at most 3. Thus each coordinate of $S_n$ is bounded by 100. Since $2^{20}>201^2$, two subset sums $r<s$ have $S_r=S_s$. For $1\le t\le\lfloor Q/4\rfloor$, the distance from $t\theta$ to the nearest third is $\|3t\theta\|/3>1/(6Q)$. Consequently both translated blocks have exactly the original symbols. This proves the lemma with $L=\lfloor Q/4\rfloor$.
+
+\paragraph{Large ratios.}
+Otherwise, eventually every run of fifty indices contains a large ratio. Take consecutive such indices $i<j$. Put $q=q_i$, $D=q_{i+1}$ and $Q=q_j$, so
+\[
+ 100q<D\le Q\le100^{49}D,\qquad q_{j+1}>100Q .
+\]
+At either denominator $m=q,Q$, for $1\le t\le m$ the grid points move by less than $1/(100m)$. Only exact boundaries can change sector. If $3\mid m$ they all move to the same side, so $S_m=0$. Otherwise $S_m$ is one of $1,-1,\omega^2,-\omega^2$. Indeed on the undisplaced grid the excess sum is $1$ or $1+\omega=-\omega^2$, and a negative displacement then replaces $1$ at the origin by $\omega^2$.
+
+Let $L=\lfloor D/20\rfloor$. For $1\le t\le L+1$, displacing $t\theta$ by $q\theta$ modulo one preserves its sector. To see this compare both phases to $tp_i/q$. The displacements from that rational grid point have the same sign and magnitude at most $(t+q)/(qD)<1/(3q)$. This also handles points exactly on a grid boundary. Thus $S_{q+t}=S_q+S_t$ for $0\le t\le L+1$. The same identity with $Q$ holds by its own grid. If either sum is zero this already proves the lemma, shortening $L$ to $q$ if using shift $q$.
+
+Suppose now that $U=S_q$ and $V=S_Q$ are both nonzero. We will also use
+\[
+ S_{Q+t}=V+S_t\quad(0\le t\le L+q+1),\qquad S_{2Q}=2V.
+\]
+The first follows from the same grid estimate and the second from displacements below $2/(100Q)$ on the two grids, with matching signs. For $V=U$ compare starts $q,Q$. For $V=-U$ compare starts $0,Q+q$. In both cases the stated identities give equality through offset $L$.
+
+The remaining possibilities are $V=\pm\omega^2\overline U$. For $m=1,2$ and $0\le t\le L+q$,
+\[
+ S_{mQ-1-t}=mV-f(Q\theta)-\omega^2\overline{S_t}.
+\]
+Indeed $f(2Q\theta)=f(Q\theta)$ and $\|3k\theta\|/3>1/(6Q)$ for $1\le k\le L+q$. Thus $f((mQ-k)\theta)=f(-k\theta)=\omega^2\overline{f(k\theta)}$. If $V=\omega^2\overline U$, compare the two indices $Q-1-t$ and $2Q-1-t-q$ for $0\le t\le L$. If $V=-\omega^2\overline U$, compare $Q-1-t-q$ and $2Q-1-t$. Reading these equalities in reverse order gives the required forward blocks. In either case their distance is $Q\pm q$ and $Q=O(L)$. This completes the proof.
+\end{proof}
+
+\section{From repetitions to arithmetic}
+
+Set $\alpha=\log_2 3$, $\beta=1/\alpha$. Use $S_a$ at $\theta=(1+\beta)/3$ and denote by $B_b$ the analogous sums at $(1+\alpha)/3$. Put $g(k)=\sum_{j=1}^k E(j)$ for $k\ge0$, extended periodically with period three. Put $\lambda(u+v\omega)=(u+v)\bmod3$. This is reduction modulo $1-\omega$, so $\lambda(S_a)=a\bmod3$ and $\lambda(B_b)=b\bmod3$.
+
+\subsection*{The colour formula}
+Normalize the colour of the entering point to zero. The sum of phases of all colours after insertion is
+\begin{equation}\label{V}
+ V(a,b)=\sum_{\substack{i,j\ge0\\i+\alpha j\le a+\alpha b}} E(i-j-a+b)
+ =1+\frac{\overline{S_a}-\omega B_b+g(b-a)}{1-\omega}.
+\end{equation}
+Translate the staircase from $(0,0)$ to $(0,b)$ one step at a time. At step $j$ the new row adds
+$(E(j)-\omega E(j+\lfloor\alpha j\rfloor))/(1-\omega)$.
+Then translate to $(a,b)$. At step $i$ the new column adds
+$(E(-i-\lfloor\beta i\rfloor)-E(b+1-i))/(1-\omega)$.
+The geometric sums telescope to \eqref{V}, as in \cite{old}.
+
+Write $L_j=\max(0,a+1+\lfloor\alpha(b-j)\rfloor)$ after insertion for $0\le j\le3$. Before insertion reduce $L_b$ by one if $b\le3$. With $d_j=L_j-L_{j+1}$ the correction is
+\[
+ K=\begin{cases}
+ E(L_0-1+b-a)&d_0=2,\\
+ E(L_0+b-a)&(d_0,d_1,d_2)=(1,2,2),\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+Denote its values after and before by $K_+,K_-$. Put $\mu(u+v\omega)=\min(u,v,0)$. By \cite[Theorems 1.1 and 1.2]{lly},
+\[
+ h(a,b)=\mu(V-K_+)-\mu(V-1-K_-)
+       +{\bf1}_{K_-=\omega^2}-{\bf1}_{K_+=\omega^2}.
+\]
+Indeed $\mu$ subtracts the third corrected count from the minimum and the indicators restore its change. For $b\ge4$ the two corrections coincide. If $V-K=u+v\omega$ we then have
+\begin{equation}\label{test}
+ h(a,b)=1\quad\Longleftrightarrow\quad u\le\min(v,0).
+\end{equation}
+
+\subsection*{Proof of Theorem~\ref{dichotomy}}
+For $a\ge5$ both corrections at a fixed $b$ are independent of $a$, by subtracting $a$ from the four lengths and adding it to the colour shift. Thus $S_a$ determines an entire column, by \eqref{V}. For $b\ge4$ the four phases $E(t+\lfloor\alpha t\rfloor)$ for $b-3\le t\le b$ determine the correction. Indeed successive exponents differ by 2 or 3, distinguishable modulo three, and $L_0-1+b-a=b+\lfloor\alpha b\rfloor$. Hence $B_{b-4},\ldots,B_b$ determine the entire row.
+
+Clear rational denominators of the weights and call the resulting integer digits $t_j$. They are bounded, even with signed weights. By Lemma~\ref{repetition} for the corresponding rotation they satisfy
+\[
+ t_{r+5+j}=t_{s+5+j}\quad (0\le j\le L-5).
+\]
+Thus after $r+5$ initial digits the next $s-r$ digits repeat for at least $L-4$ additional positions, including any overlap. The prefix length is $O(s-r)$ and the additional length is $\gg s-r$. Passing to strictly increasing periods and choosing a fixed $w>1$ sufficiently close to one so that $\lceil(w-1)(s-r)\rceil\le L-4$ gives Condition $(*)_w$ of \cite[Section 4]{ab} if the sequence is not eventually periodic. Their Theorem 5 applies to bounded rational integer digits and the integer base $C$ (a Pisot number). It gives rationality or transcendence. Eventual periodicity gives rationality directly. Multiplying by $C$ to correct the starting exponent and undoing the denominator clearing preserve the conclusion.\qed
+
+\subsection*{The endpoint argument}
+
+For either walk at any convergent denominator $q$, the first $q$ phases come from one point in each open grid interval $(j/q,(j+1)/q)$. Indeed the rational grid moves by strictly positive distances below $1/q$ in one common direction, allowing wraparound. Counting below $1/3,2/3$ gives floors or ceilings. Thus the sum belongs to
+\[
+ \mathcal D=\{0,\pm1,\pm\omega,\pm\omega^2,\pm2\omega\}.
+\]
+It is nonzero if $3\nmid q$ by $\lambda$. Infinitely many such denominators exist by coprimality. Some nonzero sum $D$ recurs. For each fixed $j$, the walk at $q+j$ then equals $D$ plus the walk at $j$ for all late such $q$, since no positive iterate hits a boundary. Inductively the walk attains $mD$ arbitrarily late for every positive integer $m$.
+
+For any finite collection of rows $b\ge4$, this gives arbitrarily long common constant blocks in the horizontal direction. Indeed in \eqref{V} the dominant term at such an index and the next $L$ positions is $m\bar D/(1-\omega)$, with bounded perturbation for fixed rows and $L$. Its two coordinates and their difference are all nonzero and grow in absolute value, by the list $\mathcal D$. Thus the same coordinate amongst $u,v,0$ is strictly smallest throughout in \eqref{test}. The same proof for any finite collection of columns uses $-m\omega D/(1-\omega)$.
+
+With nonnegative integer weights of sum $M$, let $t_j$ be the resulting digits. If the series is rational the tails $W_n=\sum_{j\ge0}t_{n+j}C^{-j-1}$ take finitely many values, by $W_{n+1}=CW_n-t_n$ and boundedness. The common constant blocks bring them arbitrarily close to at least one of $0,M/(C-1)$. Finiteness forces attainment, hence all positive-weight digits must subsequently be constant at the same endpoint. Thus a single positive-weight component taking both digits infinitely often proves transcendence by Theorem~\ref{dichotomy}.
+
+\subsection*{Proof of Theorem~\ref{positive}}
+Here are offsets $k$ producing respectively 0 and 1 at the moving index $q+k$ for every sufficiently late convergent denominator $q$ of the relevant rotation with sum $D$. Entries are reproducible by \texttt{strips/witness.py}.
+\[
+\begin{array}{c|cc}
+\toprule
+ D & h(q+k,4) & h(0,q+k)\\
+\midrule
+ 0 &(4,9)&(9,4)\\
+ 1 &(4,11)&(4,6)\\
+ -1 &(4,7)&(13,4)\\
+ \omega &(4,11)&(5,4)\\
+ -\omega &(4,9)&(4,5)\\
+ \omega^2 &(4,5)&(11,4)\\
+ -\omega^2 &(4,22)&(4,6)\\
+ 2\omega &(4,22)&(4,6)\\
+ -2\omega &(4,10)&(4,6)\\
+\bottomrule
+\end{array}
+\]
+For the row set $S_{q+k}=D+S_k$ in \eqref{V}, using $a\equiv\lambda(D)+k\bmod3$. Take lengths $1+\lfloor(4-i)\alpha\rfloor$ with colour shift 4 after removing $a$. For the column set $B_{q+k}=D+B_k$ and $b\equiv\lambda(D)+k\bmod3$. Use lengths
+$1-\lambda(D)+\lfloor(k-i)\alpha\rfloor$ with shift $b$, since $\alpha q=3m-q+o(1)$ for some integer $m$ and $k-i>0$. Reduced lengths are used only for differences and residues. All necessary floors are unchanged on replacing $\alpha$ by $50508/31867$ and $\beta$ by its reciprocal. Indeed
+\[
+ 50508/31867<\alpha<125743/79335
+\]
+by integer powers, and the endpoints are Farey neighbours. Compute \eqref{test} in the basis $1,\omega$, with division by $1-\omega$ taking $(x,y)$ to $((2x-y)/3,(x+y)/3)$. This gives the table, so both digits recur in the designated components. The endpoint argument proves the theorem.\qed
+
+\section{How many strips are covered?}
+
+Call a row $b\ge4$ or column $a\ge0$ exceptional if one digit occurs only finitely often on it. The endpoint argument proves that a finite linear combination with nonnegative rational coefficients in either family is transcendental precisely when its support contains a nonexceptional index. Otherwise every selected sequence is eventually constant.
+
+\begin{thm}\label{thin}
+The two exceptional sets have upper Banach density zero. At least one of the two sets is empty.
+\end{thm}
+
+Here upper Banach density zero means that the proportion in every interval of $N$ consecutive indices tends to zero uniformly in its starting point. The second assertion is a disjunction. We do not identify which set must be empty.
+
+\subsection*{Reflection and complementary sequences}
+
+In the horizontal case let $m=b\ge4$, $r=\alpha$, $s=1/r$, $F=S$, $G=B$. In the vertical case let $m=a\ge0$, $r=\beta$, $s=1/r$, $F=B$, $G=S$. Use $\theta=(1+s)/3$, $\eta=(1+r)/3$ and put
+\[
+ n=\lfloor rm\rfloor,\qquad t=rm-n,\qquad c=(n+m)\bmod3.
+\]
+Then $F_n+G_m=g(c)$. Indeed the floors of the positive multiples of $1+s$ and $1+r$ partition the positive integers. Their combined count up to integer $l\ge0$ is
+$\lfloor(l+1)/(1+s)\rfloor+\lfloor(l+1)/(1+r)\rfloor=l$
+by irrationality and complementary reciprocals. Up to $n+m$ the second sequence contributes $m$ terms and the first $n$.
+
+Take a sequence $N\to\infty$ with $F_N=D$ fixed and $N\theta$ tending to an integer from side $\sigma=+$ or $-$. Such sequences exist by the grid bound. Write $\ell=\lambda(D)$, $z_+=1$, $z_-=\omega^2$, and define $Z_j$ for $j\in\Z$ by
+\[
+ Z_0=D-z_\sigma,\qquad Z_{j+1}-Z_j
+   =E(j-c+\lfloor s(j+t)\rfloor_\sigma).
+\]
+Here the minus floor is the left limit at an integer, and the plus floor the ordinary floor. For each fixed $j$, eventually
+\[
+ F_{N-n-1+j}=Z_j-\omega^2\overline{F_n}.
+\]
+Indeed the final $n+1$ summands through $N$ give $z_\sigma+\omega^2\overline{F_n}$ by reflection. For the steps use $-(1+s)n=-n-m+st$. At this moving index the numerator $(1-\omega)(V-1)$ in \eqref{V} becomes
+\[
+ \begin{cases}
+ \bar Z_j-\omega g(c)+g(c+1-j-\ell)&\text{horizontal},\\
+ \overline{g(c)}-\omega Z_j+g(j-1-c+\ell)&\text{vertical}.
+ \end{cases}
+\]
+To evaluate $K$ take the following reduced lengths and colour shifts, obtained by removing a common integer from all four lengths and adding it to the shift.
+\[
+ \begin{array}{c|cc}
+ &L_i&\text{shift}\\ \hline
+ \text{horizontal}&1+\lfloor t-i\alpha\rfloor & c\\
+ \text{vertical}&1-\ell+\lfloor\alpha(t+j-1-i)\rfloor_\sigma&j-1-c+\ell
+ \end{array}
+\]
+For the second row use $\alpha N=3M-N+o(1)$ with error on side $\sigma$. All actual lengths here are positive for large $N$.
+
+\subsection*{A density-one supply of both digits}
+Hold $c$ fixed and allow $0\le t<1$ to vary. Except at a null set of ties, for $j\ge0$,
+\[
+ Z_j=Z_0+\sum_{k=0}^{j-1}f(x+k\theta),\qquad x=(st-c)/3.
+\]
+We show that for almost every $x$ the sums on the right attain a rank-two lattice. Take convergent denominators $q$ of $\theta$ not divisible by three. The sums $A_q(x)=\sum_{k=0}^{q-1}f(x+k\theta)$ are uniformly bounded by the translated grid estimate and never zero by reduction modulo $1-\omega$. Passing to a subsequence, some fixed nonzero $d$ has level sets of measures tending to $\delta>0$. Translation by $1/3$ multiplies $A_q$ by $\omega$, so the same holds for $\omega d$ and $\omega^2d$.
+
+For any of the three level sets its indicator $I_q$ satisfies
+$\|I_q(\cdot+\theta)-I_q\|_1\to0$, because $A_q(x+\theta)-A_q(x)=f(x+q\theta)-f(x)$ vanishes off a set of measure $o(1)$. Each fixed nonconstant Fourier coefficient therefore tends to zero, by multiplication by $1-\exp(2\pi i k\theta)$ for $k\ne0$. Trigonometric approximation in $L^1$ yields $\int_E I_q\to\delta |E|$ for every measurable set $E$ on the circle. Almost every $x$ belongs to infinitely many of these sets for each of the three values. Otherwise a positive-measure set avoiding all terms after some index contradicts the integral limit.
+
+Intersect these full-measure sets over all translates $x+j\theta$, $j\ge0$. At each remaining phase we can concatenate blocks with any of the three prescribed sums by restarting at the current translate. As $1+\omega+\omega^2=0$, the attainable sums include $d\Z[\omega]$. The maps $z\mapsto\bar z/(1-\omega)$ and $z\mapsto-\omega z/(1-\omega)$ are invertible real-linear maps. The resulting translated lattices reach arbitrarily far inside both cones $u<\min(v,0)$ and $u>\max(v,0)$, so bounded correction and residue terms cannot prevent either digit.
+
+For fixed $J$ the phases $t$ giving just one digit for $0\le j\le J$ form a finite union of intervals and possible endpoints. Their measures decrease to zero by the preceding argument. Any fixed index $m$ yielding both digits in this test gives both infinitely often by taking $N$ along the chosen returns. Now $\{m\eta\}=(c+t)/3$. Irrational rotation visits every such fixed finite union with its Lebesgue frequency uniformly in the initial index, by geometric summation for each Fourier mode and continuous approximation from above and below. Letting $J$ tend to infinity proves the first assertion.
+
+\subsection*{A zero return on at least one side}
+
+For any irrational $\theta$, we show there is a sequence $N\to\infty$ with $F_N=0$ and $N\theta$ tending to an integer from one fixed side. Let $P/q$ be a late convergent, $r'$ the preceding denominator, $a'$ the next partial quotient, and $\sigma$ the sign of $\delta=q\theta-P$. If $3\mid q$, then $F_q=0$. Otherwise the values are
+\[
+\begin{array}{c|cc}
+ & q\equiv1&q\equiv2\\ \hline
+ +&1&-\omega^2\\
+ -&\omega^2&-1
+\end{array}
+\quad\text{except when }q\equiv r'\pmod3,\ a'=1.
+\]
+In the exception the values are $\omega$ for $q\equiv1$ and $-\omega$ for $q\equiv2$, on either side.
+
+To verify this for $\sigma=+$, use $Pr'\equiv-1\bmod q$ and $1/|\delta|=r'+(a'+\epsilon)q$, $0<\epsilon<1$. The grid point a distance $1/(3q)$ below a third has index $i=(r'+kq)/3$, $k\in\{0,1,2\}$. It crosses that third precisely if $3i>1/|\delta|$, namely $k=2$, $a'=1$. The point at distance $2/(3q)$ has $3i=2r'+k'q\le2r'+2q$, precluding a crossing. This gives the table by counting. Negative displacements follow by applying the positive case to $-\theta$ and reflecting the phases.
+
+If each sign has infinitely many nonexceptional nonzero sums, take recurrent values $U$ on the positive side and $V$ on the negative side. Either $U=-V$ or $U=\omega^2\bar V$. For each return $n$ realizing $V$, take a much larger return $N$ realizing $U$ with phase error less than half that at $n$, preserving all sectors at $\pm j\theta$ for $1\le j\le n$ upon translation by $N\theta$. In the first case $F_{N+n}=U+V=0$. In the second, the final $n$ terms of $F_N$ sum to $\omega^2\bar V$, using $f(N\theta)=1=\omega^2\overline{f(n\theta)}$ at the endpoint. Thus $F_{N-n}=0$. Both constructions give returns tending to the origin.
+
+If only finitely many denominator sums vanish and the preceding case does not occur, on one parity all late indices are exceptional. There $q_{i-1}\equiv q_i$, $q_{i+1}\equiv-q_i$ and $q_{i+2}\equiv q_{i+1}$ modulo three. Thus $\omega$ and $-\omega$ recur on that parity. Adding two returns as above gives the required zero.
+
+\subsection*{Testing positive zero returns}
+
+A zero return of one walk gives a zero return on the opposite side for the other. Indeed if $N\theta=l+\epsilon$ with $\epsilon\to0$, put $m=3l-N$. Then $m\eta=l-r\epsilon$. The two Beatty counts through $3l$ are $N,m$ for sufficiently small $|\epsilon|$, so $F_N+G_m=g(3l)=0$. Hence at least one of the two walks admits $D=0$, $\sigma=+$.
+
+For this choice the reflection test gives both digits for every $c,t$. The table records the maximum over $t$ of the least radius $J$ giving both digits in $-J\le j\le J$.
+\[
+ \begin{array}{c|ccc}
+ &c=0&c=1&c=2\\ \hline
+ \text{horizontal}&805&8&6\\
+ \text{vertical}&7&88&96
+ \end{array}
+\]
+Here are full details of the finite certificate \texttt{strips/reflection.py}. Use $J=805$ horizontally or $96$ vertically, and $M=2J+12$. All cuts lie among $\{kr\}$ for $|k|\le M$. Indeed a floor of $s(i+t)$ changes at $t=kr-i$ with $|k|\le2(|i|+1)$, also covering the vertical lengths for $|i|\le J+4$. The horizontal correction adds cuts $\{i\alpha\}$ for $0\le i\le3$. The functions are right continuous. Check every left endpoint including zero. With $P/Q=50508/31867$ horizontally, or its reciprocal vertically, the Farey bracket above preserves all floors of $kr$ and all orders of these cuts since $2M<31867$. Comparisons at a cut with any integer in the relevant floors are the same comparisons of cuts and integer parts, with exact ties preserved. Write $R=kP\bmod Q$, so the floor of $s(i+t)$ is computed as $\lfloor(R+iQ)/P\rfloor$. Starting from $Z_0=-1$, add steps to the right and subtract steps to the left until the other digit occurs. This gives the table and proves Theorem~\ref{thin}.\qed
+
+\section{An obstruction for the full series}
+
+Can one clear a large rectangle of denominators, then approximate the remaining row and column tails separately by rationals of bounded denominator? The following theorem rules out even a bounded total absolute error after rescaling. It allows cancellation within each individual tail.
+
+\begin{thm}\label{obstruction}
+For each fixed integer $D\ge1$, as nonnegative integers $A,B$ satisfy $A+B\to\infty$,
+\[
+ \max\left\{
+ \max_{4\le b<B}3^{B-b}\|D2^{A-1} X_b(2)\|,\quad
+ \max_{0\le a<A}2^{A-a}\|D3^{B-1} Y_a(3)\|
+ \right\}\longrightarrow\infty.
+\]
+Empty maxima are zero. Here $\|\cdot\|$ denotes distance to the nearest integer.
+\end{thm}
+
+For instance, on multiplying $H(1/2,1/3)$ by $2^A3^B$ the rectangle $a<A,b<B$ contributes an integer. In the region $a\ge A,b<B$ the row tails have the factor $2\cdot3^{B-b}$ times their normalized binary expansions. In the region $a<A,b\ge B$ the factor is $3\cdot2^{A-a}$ for ternary expansions. The remaining quadrant contributes at most 3. Taking $D$ to be a common multiple handles independently chosen bounded denominators. Rationality of the full density would impose a condition on the sum, allowing cancellation \emph{between} different tails. Theorem~\ref{obstruction} does not preclude that possibility.
+
+\subsection*{Two walks and a strict test}
+
+Let $N_i(a),M_i(b)$ count terms equal to $E(i)$ among the summands of $S_a,B_b$, respectively. For $b\ge4$ write $K=k_1+k_2\omega$ in the basis used above. Set
+\[
+ P(a)=(3N_0(a)-a,\ a-3N_2(a)),\qquad
+ Q(b)=(3M_2(b)-b,\ b-3M_0(b))+3(k_1,k_1-k_2).
+\]
+Then \eqref{test} is equivalent to
+\begin{equation}\label{ineq}
+ h(a,b)=1\quad\Longleftrightarrow\quad
+ P_i(a)-Q_i(b)<0\quad(i=1,2).
+\end{equation}
+Indeed, writing $V-K=u+v\omega$ gives
+$(u,u-v)=(1,1)+\lfloor(P-Q)/3\rfloor$ componentwise. The geometric term $g(b-a)/(1-\omega)$ contributes $-((b-a)\bmod3)/3$ and $-((a-b)\bmod3)/3$ in these coordinates, removing precisely the fractional parts.
+
+We need three properties of either walk $P,-Q$ in every two-sided limit $W$ obtained by translating the index to infinity, subtracting its value at the new origin and passing to a pointwise convergent subsequence. Such limits exist by bounded integer increments and diagonal extraction.
+\begin{enumerate}
+\item $W_i(x+q)-W_i(x)$ is bounded uniformly in $x\in\Z$ and convergent denominators $q$ of the corresponding rotation. This follows from the translated grid estimate in Lemma~\ref{repetition} and bounded endpoint corrections.
+\item Every finite word of increments recurring in the original walk occurs with bounded gaps in $W$, and conversely every word in $W$ occurs with bounded gaps there. Indeed the increments are step functions of the rotation phase with finitely many cuts, using four symbols per correction and at most five for two successive corrections. With half-open intervals each nonempty cylinder contains an open interval. An irrational rotation visits it with bounded gaps by compactness, and this bound passes to the limit.
+\item Each coordinate has unbounded variation in the sense that $\sup_{m,n\ge0}|W_i(m)-W_i(n)|=\infty$. The concatenation in the endpoint argument produces uncorrected prefixes with arbitrarily large absolute coordinate sums. For each denominator not divisible by three, both uncorrected coordinate sums are nonzero modulo three, and we repeat blocks with the same counts up to common additions. These finite uncorrected words recur by rotation, with the correction changing the sum by $O(1)$. Their large displacements thus occur also on the positive half of $W$.
+\end{enumerate}
+
+Any nonempty subset of coordinates bounded above on the negative half-line is bounded above everywhere by comparison at $x-q$. These coordinates become simultaneously arbitrarily negative on the positive half-line. Each does so individually by property 3. For two, take a finite word producing a drop in the first coordinate large enough to beat its global upper bound by any desired amount. By property 2 the word can be placed within bounded forward distance of a position where the second coordinate is very negative. Choose the latter negativity to cover both the wait and the word, using bounded increments. One may require any given residue class of the final position, by allowing a further bounded displacement.
+
+\subsection*{Why periodic patterns reduce to constants}
+
+Fix $p\ge1$. There is an $N=N(p)\ge p$ such that if two consecutive rows above the first four are each periodic with some period at most $p$ on the same interval of $N$ consecutive columns, they are the same constant there. This also holds with the axes exchanged, restricting all rows to $b\ge4$.
+
+Otherwise take longer and longer counterexample intervals and centre them at zero. Pass to fixed periodic words on $\Z$ and to a limit $W$ of the moving walk. Formula \eqref{ineq} tests each word by two comparisons $W_i(x)<t_i$, where the thresholds before passage to the limit are translated by the subtracted origin value. Take limits of the thresholds in $\Z\cup\{\pm\infty\}$, preserving the strict test at each fixed offset by discreteness. The two words have thresholds differing by bounded amounts before passage to the limit, because the fixed indices are adjacent. Some 1 and some 0 occur, so no threshold is $-\infty$ and at least one is finite. Both words retain the same set of finite coordinates. The periodic 1 gives upper bounds for those coordinates on an arithmetic progression, hence everywhere by bounded increments. The simultaneous negativity just proved, in the residue class of a periodic 0, contradicts that 0.
+
+Write $T=A+\alpha B$ and consider
+\[
+ X=\{a\ge A,\ 4\le b<B\},\qquad
+ Y=\{0\le a<A,\ b\ge\max(B,4)\}.
+\]
+Suppose for some fixed $L>0$ the digits where $a+\alpha b\le T-L$ agree with periodic patterns of periods at most $p$, independently along each row of $X$ and each column of $Y$. Every row with $\alpha(B-b)\ge L+N$ has at least $N$ matching positions. These rows are consecutive, so if there are at least two, their patterns all give the same constant. Similarly the columns with $A-a\ge L+\alpha(N+4)$ have at least $N$ matching positions. Increasing $L$ to $L+3\alpha(N+4)$ leaves only rows and columns belonging to those groups, each with a neighbour in its group whenever a position remains. Thus the two regions have respective constant values on the smaller range.
+
+\subsection*{The two constants cannot persist}
+
+Suppose there were such constants for fixed $L$ along $T\to\infty$, enlarging $L$ to at least 1 and taking a subsequence to fix both values. In the shell $T-L-1<a+\alpha b\le T-L$ there are $m=\lfloor(T-L)/\alpha\rfloor+1$ points and $m/3+O(1)$ ones. Indeed the staircase at the lower cutoff translates one column to the right, and the added column contains $m/3+O(1)$ of each colour. The translation permutes colours, and corrections change a minimum by at most one. Taking the difference of the corrected minima counts the ones. Only $O_L(1)$ shell points lie outside $X\cup Y$, since in the rectangle both deficits $A-a,B-b$ would be bounded and the four low rows cost at most four points. A bounded $A$ or $B$ would also leave just boundedly many points in one region. Hence both $A,B\to\infty$ and the constants must be opposite.
+
+Use offsets $x,y$ from the two origins. Interchange the axes if needed, writing $c,d$ for their costs ($1,\alpha$ in some order), so the constant is 1 for $x<0,y\ge0$ and 0 for $x\ge0,y<0$, in both cases subject to $cx+dy\le-L$. Take limits $W,Z$ of the two translated walks and of the two thresholds as above. The test for 1 becomes
+\[
+ W_i(x)+Z_i(y)<t_i
+\]
+for the nonempty set of coordinates with finite thresholds. Again no $-\infty$ can occur. Set $y=0$ and take $x$ sufficiently negative. The ones imply the retained $W_i$ are bounded above on the negative half-line. For every $y\ge0$ take $x=-q$ for an arbitrarily large convergent denominator for $W$. By property 1, $W_i(-q)$ are uniformly bounded, so the ones bound all $Z_i(y)$ above uniformly. Comparison at $y+q'$ for denominators of $Z$ gives the same on the whole line. Some $x\ge0$ now makes all retained $W_i(x)$ so negative that the test gives 1 for every $y$. Choosing $y$ sufficiently negative contradicts the required zeros.
+
+\subsection*{Proof of Theorem~\ref{obstruction}}
+
+Suppose the displayed maximum stays at most $M$ along a sequence with $A+B\to\infty$. Choose $r\ge\max(\nu_2(D),\nu_3(D),1)$ and put $A'=A+r$, $B'=B+r$. The normalized binary tail
+$\sum_{j\ge0} h(A'+j,b)2^{-j-1}$ differs from $2^{A'-1}X_b(2)$ by an integer. It is within $2^r M3^{b-B}/D$ of a rational with denominator dividing $D$ and coprime to 2. Clip the rational to $[0,1]$ if necessary. The analogous ternary approximation has error at most $3^r M2^{a-A}/D$ and denominator coprime to 3. In their respective bases these rationals have purely periodic digit expansions with periods at most $D$, using constant digits for 0 and 1.
+
+If the digits first disagree at position $j$ starting at zero in base $C$, the values differ by at least $C^{-j-1}/D$. Indeed the rational is at least this far from either endpoint of its cylinder of length $j+1$, by coprimality, except for 0 and 1 where the estimate is direct. This also covers either choice of a dual expansion for the other value. Take
+\[
+ L>(1+\alpha)r+\log_2(1+3M).
+\]
+In region $X$ for the shifted origins and $a+\alpha b\le A'+\alpha B'-L$ we have $b<B$ and $2^j3^{b-B}\le3^r2^{-L}$ for $j=a-A'$. In the corresponding region $Y$ we have $a<A$ and $3^j2^{a-A}\le2^r2^{-L}$ for $j=b-B'$. Both errors are therefore strictly smaller than the digit bounds at all required positions. We have found the forbidden periodic patterns, replacing any unused ternary digit 2 by 0. This proves the theorem.\qed
+
+\section{Scope and provenance}
+The limit of the transcendental finite-column expressions could be rational. The exponent in the repetition argument controls the length of a repeated word, while the cleared weights of the first $A+1$ columns grow as $2^A$. The bound on the number of possible tails under the rationality hypothesis in the endpoint argument is not uniform in $A$. The last theorem identifies a second obstacle to passing to the full density. Any approach through bounded denominators on the two outer regions must take account of cancellation across different tails.
+
+OpenAI Codex (GPT-6) developed and wrote the arguments and code under the submitter's direction. Additional GPT-6 agents reviewed the reasoning and the computations. No human review or formal verification of these results is claimed.
+
+\begin{thebibliography}{5}
+\bibitem{lly} J. Li, S. Li and X. Yang,
+\href{https://arxiv.org/abs/2612.11149v1}{\emph{An exact formula for the density of sets without $\{n,2n,3n\}$}}, arXiv:2612.11149v1 (2026), Theorems 1.1 and 1.2.
+\bibitem{old} T. Montero Canete,
+\href{https://github.com/mocca95/erdos-168-density/blob/d0b5b7a8d91f56b090f140ccc462be7ec8531185/output/pdf/companion.pdf}{\emph{Independent row and column values of the density series}}, research note (2026).
+\bibitem{rus} J. Rusakiewicz Serna,
+\href{https://github.com/jrusakie/erdos-168/blob/85662f47c387be0606e493379952fd5772392279/strips.tex}{\emph{Irrationality on finite strips of the increment array in Erd\H os Problem 168}}, research note (2026), \href{https://erdosproblemaday.com/submission/6y9w2q}{submission 6Y9W2Q}.
+\bibitem{ab} B. Adamczewski and Y. Bugeaud,
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v165-n2-p04.pdf\#page=7}{\emph{On the complexity of algebraic numbers I. Expansions in integer bases}}, Ann. of Math. 165 (2007), 547--565, Theorem 5.
+\bibitem{yang} C. Yang,
+\href{https://github.com/yccshen/erdos-168-dyadic-rays/blob/2837002382b7328c4f854570633f19ab388313f6/note.md}{\emph{Irrationality along dyadic rays for a three-colour minimum observable}}, research note.
+\end{thebibliography}
+\end{document}

@@ -1,10 +1,31 @@
 # Rational approximations to the density in Erdős problem 168
 
-**Tony Montero Canete · 23 December 2026 · Partial result**
+**Tony Montero Canete · 23–24 December 2026 · Partial results**
 
 [Paper (PDF)](output/pdf/paper.pdf) · [LaTeX source](paper.tex) · [Finite certificate](certificate.py) · [Research log in Spanish](RESEARCH.md)
 
 How many integers can one keep in $[1,N]$ while avoiding every triple $n,2n,3n$? Write $\rho$ for the limiting maximum proportion. [Li, Li and Yang](https://arxiv.org/abs/2612.11149v1) gave an explicit formula for this limit. The second part of [Erdős problem 168](https://erdosproblemaday.com/problem/168) asks if $\rho$ is irrational. **That question remains open.**
+
+## Transcendental strips · 24 December 2026
+
+[Paper (PDF)](output/pdf/strips.pdf) · [LaTeX source](strips/strips.tex) · [Two-digit witnesses](strips/witness.py) · [Reflection certificate](strips/reflection.py) · [Direct comparison](strips/crosscheck.py)
+
+Let $h(a,b)$ be the increase in the minimum corner cover when the point with weight $2^a3^b$ enters the staircase. For every integer $A\ge0$ the number
+
+$$
+1-\frac13\sum_{a=0}^A 2^{-a}\sum_{b\ge0} h(a,b)3^{-b}
+$$
+
+is transcendental. These numbers converge to $\rho$. The proof uses repetitions of partial sums of rotations, the [Adamczewski–Bugeaud criterion](https://annals.math.princeton.edu/wp-content/uploads/annals-v165-n2-p04.pdf#page=7), and the constant-block method of [Juan Rusakiewicz Serna](https://erdosproblemaday.com/submission/6y9w2q).
+
+- Theorem 1 gives a rational-or-transcendental dichotomy for arbitrary finite rational combinations in each direction and every integer base.
+- Theorem 2 gives the result above and its version for nonnegative rational combinations of rows starting with positive weight at row 4.
+- Theorem 4 shows that the exceptional indices have upper Banach density zero in each direction. At least one of the two exceptional sets is empty.
+- Theorem 5 proves an obstruction to approximating the individual tails on both sides of a rectangle by rationals of bounded denominator. It leaves open cancellation between tails.
+
+[Supplement on upper convergents (PDF)](output/pdf/upper.pdf) · [Source](strips/upper.md) · [Index 229 certificate](strips/check229.py)
+
+The supplement treats a class excluded by the periodicity argument in our earlier work, namely upper convergents $u/v$ with $3\mid u+v$. It gives a sufficient condition for irrationality via the two low rows that control the sign. We establish its refined estimates at one index. Its recurrence remains open. See also [Rusakiewicz Serna's related denominator argument](https://erdosproblemaday.com/submission/fj3h84).
 
 ## Follow-up results
 
@@ -39,6 +60,8 @@ The scripts require only Python 3 and its standard library. Run without optimiza
 | `python3 -B crosscheck.py` | Independent logarithm series, final continued fraction interval, and summation by parts using row lengths |
 | `make check` | Compares the first two outputs to [checks.txt](checks.txt) |
 | `make independent` | Compares the third output to [crosscheck.txt](crosscheck.txt) |
+| `make strips` | Tests the witnesses, all reflection cases, a direct comparison below 2^1024 and index 229 |
+| `make strips-pdf` | Builds the strip paper and supplement with Python 3 and pdfLaTeX |
 | `make followup` | Reproduces the 30 table checks, the single-index certificate, the finite scan and the alternative boundary check |
 | `make followup-pdf` | Rebuilds the follow-up and companion PDFs using Python 3 and pdfLaTeX |
 | `make pdf` | Rebuilds the paper with pdfLaTeX and the packages in its preamble |

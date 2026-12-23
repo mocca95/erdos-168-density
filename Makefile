@@ -44,3 +44,26 @@ followup-pdf:
 	@pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build build/companion.tex > build/first-companion.log
 	@pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build build/companion.tex > build/second-companion.log
 	@cp build/companion.pdf output/pdf/companion.pdf
+
+.PHONY: strips strips-pdf
+strips:
+	@mkdir -p build
+	@python3 -B strips/witness.py > build/witness.txt
+	@diff -u strips/witness.txt build/witness.txt
+	@python3 -B strips/reflection.py > build/reflection.txt
+	@diff -u strips/reflection.txt build/reflection.txt
+	@python3 -B strips/crosscheck.py > build/strips-crosscheck.txt
+	@diff -u strips/crosscheck.txt build/strips-crosscheck.txt
+	@python3 -B strips/check229.py > build/check229.txt
+	@diff -u strips/check229.txt build/check229.txt
+	@cat build/witness.txt build/reflection.txt build/strips-crosscheck.txt build/check229.txt
+
+strips-pdf:
+	@mkdir -p build output/pdf
+	@pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build strips/strips.tex > build/first-strips.log
+	@pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build strips/strips.tex > build/second-strips.log
+	@cp build/strips.pdf output/pdf/strips.pdf
+	@python3 -B strips/typeset.py
+	@pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build build/upper.tex > build/first-upper.log
+	@pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build build/upper.tex > build/second-upper.log
+	@cp build/upper.pdf output/pdf/upper.pdf
