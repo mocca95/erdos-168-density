@@ -1,0 +1,15 @@
+search through 50507 with 14 future columns
+sign -1 candidate counts 12 2
+past length, zero state, shifted state, ratio to later index
+19 1146 2211 19/2211
+sign 1 candidate counts 12 2
+past length, zero state, shifted state, ratio to later index
+19 57 195 19/195
+46 252 447 46/447
+search through 50507 with 20 future columns
+sign -1 candidate counts 10 2
+past length, zero state, shifted state, ratio to later index
+19 1203 2211 19/2211
+sign 1 candidate counts 10 0
+past length, zero state, shifted state, ratio to later index
+no such pair in this search

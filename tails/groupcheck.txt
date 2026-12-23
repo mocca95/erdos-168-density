@@ -1,0 +1,7 @@
+ordered points and shells 16876 strict tests 15963 max absolute shell discrepancy 2
+P first index 0 disjoint windows 64 length 32 minimum of best simultaneous drops 3
+P first index 0 disjoint windows 16 length 128 minimum of best simultaneous drops 4
+P first index 0 disjoint windows 4 length 512 minimum of best simultaneous drops 6
+R first index 4 disjoint windows 63 length 32 minimum of best simultaneous drops 2
+R first index 4 disjoint windows 15 length 128 minimum of best simultaneous drops 6
+R first index 4 disjoint windows 3 length 512 minimum of best simultaneous drops 6

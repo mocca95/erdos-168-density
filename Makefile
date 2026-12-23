@@ -67,3 +67,21 @@ strips-pdf:
 	@pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build build/upper.tex > build/first-upper.log
 	@pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build build/upper.tex > build/second-upper.log
 	@cp build/upper.pdf output/pdf/upper.pdf
+
+.PHONY: tails tails-pdf
+tails:
+	@mkdir -p build
+	@set -e; for job in gapcheck pairs groupcheck check_lower direct8; do \
+		python3 -B tails/$$job.py > build/$$job.txt; \
+		diff -u tails/$$job.txt build/$$job.txt; \
+		cat build/$$job.txt; \
+	done
+
+tails-pdf:
+	@mkdir -p build output/pdf
+	@python3 -B tails/typeset.py
+	@set -e; for job in returns groups lower; do \
+		pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build build/$$job.tex > build/first-$$job.log; \
+		pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build build/$$job.tex > build/second-$$job.log; \
+		cp build/$$job.pdf output/pdf/$$job.pdf; \
+	done

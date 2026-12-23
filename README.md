@@ -6,6 +6,19 @@
 
 How many integers can one keep in $[1,N]$ while avoiding every triple $n,2n,3n$? Write $\rho$ for the limiting maximum proportion. [Li, Li and Yang](https://arxiv.org/abs/2612.11149v1) gave an explicit formula for this limit. The second part of [Erdős problem 168](https://erdosproblemaday.com/problem/168) asks if $\rho$ is irrational. **That question remains open.**
 
+## Reflected pairs and the full series · 24 December 2026
+
+[Main paper (PDF)](output/pdf/returns.pdf) · [Source](tails/returns.md) · [Finite certificate](tails/gapcheck.py) · [Pair search](tails/pairs.py)
+
+**Every truncation to the initial rows from 0 through $B\ge1$ is transcendental**, retaining all columns and the original weights. This includes the corrected edge rows. Theorem 1 gives an explicit separation from rationals. Theorem 2 extends the argument to some infinite selections, including examples of upper density one.
+
+Write $H_I=\sum_{a\ge0,b\in I} h(a,b)2^{-a}3^{-b}$. For any finite $I$, or an infinite $I$ meeting the gap condition (2) of the main paper, $H_I$ is zero or transcendental. It is transcendental whenever $I$ also contains any index from 1 through 8. The set of all rows does not meet the gap condition.
+
+Two complementary notes address the full array.
+
+- [Grouped tails (PDF)](output/pdf/groups.pdf) · [Source](tails/groups.md) · [Tests](tails/groupcheck.py). The weighted approximation errors cannot be small simultaneously even if rows and columns are first combined in groups whose span grows slowly. The theorem estimates the distance to a rational grid before applying the outer weight. It leaves cancellation between groups open.
+- [Lower convergents (PDF)](output/pdf/lower.pdf) · [Source](tails/lower.md) · [Certificate](tails/check_lower.py) · [Independent count](tails/direct8.py). For lower convergents with coordinate sum divisible by three, a condition on the next partial quotient gives a strictly positive approximation error. Infinitely many such indices would imply irrationality. We verify the effective example at index 8. Recurrence remains unproved.
+
 ## Transcendental strips · 24 December 2026
 
 [Paper (PDF)](output/pdf/strips.pdf) · [LaTeX source](strips/strips.tex) · [Two-digit witnesses](strips/witness.py) · [Reflection certificate](strips/reflection.py) · [Direct comparison](strips/crosscheck.py)
@@ -60,6 +73,8 @@ The scripts require only Python 3 and its standard library. Run without optimiza
 | `python3 -B crosscheck.py` | Independent logarithm series, final continued fraction interval, and summation by parts using row lengths |
 | `make check` | Compares the first two outputs to [checks.txt](checks.txt) |
 | `make independent` | Compares the third output to [crosscheck.txt](crosscheck.txt) |
+| `make tails` | Tests the 8160 masks per sign, searches for small pairs, checks shells and verifies index 8 by two methods |
+| `make tails-pdf` | Builds the three new papers from the Markdown sources with Python 3 and pdfLaTeX |
 | `make strips` | Tests the witnesses, all reflection cases, a direct comparison below 2^1024 and index 229 |
 | `make strips-pdf` | Builds the strip paper and supplement with Python 3 and pdfLaTeX |
 | `make followup` | Reproduces the 30 table checks, the single-index certificate, the finite scan and the alternative boundary check |

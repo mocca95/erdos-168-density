@@ -1,0 +1,5 @@
+edge corrections (a,b,h-extended) [(0, 1, 1)]
+shift -1 differences scaled by 524288 [0, -12289, 260149, 98320, 490109, 260149, 106512, 490109, 256052, 941807, 490109, 792523, 941807, 525698]
+masks checked 8160 minimum numerator 3557439 denominator 835884417024 absolute gap > 2^-19
+shift 1 differences scaled by 524288 [0, 525314, -788426, -262888, -525698, -788426, -941807, -525698, -792523, -256, -525698, 0, -256, 0]
+masks checked 8160 minimum numerator 192583089 denominator 835884417024 absolute gap > 2^-19

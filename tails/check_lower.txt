@@ -1,0 +1,4 @@
+Rows 1,3,16,21. Relative changes (0,0), (2,1), (0,0), (2,1).
+T 1 point (50, 13) strict (-6, -4) swap (0, 14)
+T 2 point (201, 13) strict (-6, -7) swap (0, 11)
+Index 8. Edge 9 bulk 13 t 23 witness (67907, 13) swap (0, 14) H 69965 N 44268 denominator bound 37957
