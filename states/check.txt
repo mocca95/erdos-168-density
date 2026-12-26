@@ -1,0 +1,8 @@
+rectangle 601 379 interior states 28 25
+sorted prefix comparisons through 27*2^600 115868 through 2^600 114057
+rho first 170 decimals agree with RXF6D0 80096575500655898909042032638808241322472498911028458781919045603644708044249630021895087751711467131844149435653902330834474374355158455711455465043499920520141248129618
+unit triangular rows size 457 nonzero 16099
+unit triangular columns size 457 nonzero 8527
+unit triangular horizontal size 457 nonzero 843
+unit triangular vertical size 457 nonzero 877
+finite paired phase checks 109 states on both sides 6

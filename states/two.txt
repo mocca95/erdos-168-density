@@ -1,0 +1,8 @@
+eta 0 h None offset -6 H,V,g 2 1 1 result 1 0
+eta 1 h None offset -9 H,V,g -3 -3 0 result 1 0
+eta 0 h 0 offset -4 H,V,g 1 -1 1 result 1 0
+eta 0 h 1 offset -2 H,V,g 0 0 3 result 0 0
+eta 1 h 0 offset -1 H,V,g -1 -2 2 result 0 0
+eta 1 h 1 offset -11 H,V,g -2 -4 0 result 0 0
+small columns: K = [-1, 0, 1, 2, 3, 4] six witnesses
+local test: earlier negative or dominating positive 46444 5549

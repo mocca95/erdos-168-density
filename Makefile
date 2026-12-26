@@ -85,3 +85,21 @@ tails-pdf:
 		pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build build/$$job.tex > build/second-$$job.log; \
 		cp build/$$job.pdf output/pdf/$$job.pdf; \
 	done
+
+.PHONY: states states-pdf
+states:
+	@mkdir -p build
+	@set -e; for job in two mixed scan check flowcheck; do \
+		python3 -B states/$$job.py > build/states-$$job.txt; \
+		diff -u states/$$job.txt build/states-$$job.txt; \
+		cat build/states-$$job.txt; \
+	done
+
+states-pdf:
+	@mkdir -p build output/pdf
+	@python3 -B states/typeset.py
+	@set -e; for job in two mixed states flow; do \
+		pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build build/$$job.tex > build/first-$$job.log; \
+		pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build build/$$job.tex > build/second-$$job.log; \
+		cp build/$$job.pdf output/pdf/$$job.pdf; \
+	done

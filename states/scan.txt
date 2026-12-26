@@ -1,0 +1,14 @@
+additional pattern at 19 z_U 0 a_i 1 k 15
+additional pattern at 21 z_U 0 a_i 1 k 9
+additional pattern at 108 z_U 2 a_i 1 k 5
+additional pattern at 133 z_U 2 a_i 1 k 14
+indices 1 through 46458
+T=0 3061
+T=1 3062
+T=2 2978
+eligible 9101
+part 2 added 747
+part 2 original 2231
+mixed J extrema -51199 14827
+mixed patterns within [-154,99] 16
+indices in range 6 24 28 32 35 43 45 60 68 85 91 101 113 151 161 226

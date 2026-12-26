@@ -1,10 +1,23 @@
 # Rational approximations to the density in Erdős problem 168
 
-**Tony Montero Canete · 23–24 December 2026 · Partial results**
+**Tony Montero Canete · 23–26 December 2026 · Partial results**
 
 [Paper (PDF)](output/pdf/paper.pdf) · [LaTeX source](paper.tex) · [Finite certificate](certificate.py) · [Research log in Spanish](RESEARCH.md)
 
 How many integers can one keep in $[1,N]$ while avoiding every triple $n,2n,3n$? Write $\rho$ for the limiting maximum proportion. [Li, Li and Yang](https://arxiv.org/abs/2612.11149v1) gave an explicit formula for this limit. The second part of [Erdős problem 168](https://erdosproblemaday.com/problem/168) asks if $\rho$ is irrational. **That question remains open.**
+
+## Two families of inversions and signed relations · 26 December 2026
+
+**Main result for the full series.** [Two families of inversions (PDF)](output/pdf/two.pdf) · [Source](states/two.md) · [Certificate](states/two.py)
+
+Let $V=(p,q)$ and $W=(r,s)$ be successive convergents of $\log_2 3$, put $F=V+W$ and let $z$ denote the sum of the two coordinates modulo three. If $z_V\ne0$, $z_F=2$ and the next partial quotient is at least five infinitely often, then $\rho$ is transcendental. The sign proof now covers every sufficiently late index with $z_V=z_F=2$, using two successive families of reversing pairs. It completes the missing cases of part 2 of the first-inversion theorem below. The recurrence hypothesis remains unproved.
+
+- [Mixed case (PDF)](output/pdf/mixed.pdf) · [Source](states/mixed.md) · [Compressed certificate](states/mixed.py). When $z_V\ne0$ and $z_F=1$, the sign is determined for the 254 integer colour sums $-154\le G_F\le99$. The same recurrence implication holds in this range. The last section constructs continued-fraction extensions with unbounded digits that ultimately miss all the sufficient sign patterns. They are different slopes.
+- [Finite scan](states/scan.py) · [Output](states/scan.txt). Of 9101 eligible patterns through index 46458, the $z_F=2$ criterion covers 2978, adding 747 to the previous 2231. Of 3062 mixed patterns, just 16 meet the certified bound on $G_F$. These counts do not test the asymptotic threshold or establish recurrence.
+- [Signed relations (PDF)](output/pdf/states.pdf) · [Source](states/states.md) · [Tests](states/check.py). After grouping identical states and excluding indices of upper Banach density zero, every nonzero finite rational combination of distinct rows is transcendental. This holds separately for columns and for the sums of visit weights of each walk. Every attained state has transcendental visit weight, even among the excluded indices. The grouped series involves products of these numbers. The rectangle computation also reproduces [David Balsa's 170 decimal places](https://erdosproblemaday.com/submission/rxf6d0) using (1) and (2) of the note.
+- [Integer carries (PDF)](output/pdf/flow.pdf) · [Source](states/flow.md) · [Certificate](states/flowcheck.py). Rationality is equivalent to a bounded integer carry representation on the lattice. In either orientation we prove a sharp bound on how far a rule computing the carries must look ahead. The existence of such a representation remains undecided.
+
+Run `make states` with Python 3 to compare all five computations against the committed outputs. Run `make states-pdf` with pdfLaTeX to rebuild the four notes. The proof of the mixed case uses the formulas in the main note. Sections 3 and 4 of the signed relations note give the return analysis independently of the sign results.
 
 ## Reflected pairs and the full series · 24 December 2026
 
